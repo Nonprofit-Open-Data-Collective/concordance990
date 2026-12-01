@@ -122,7 +122,8 @@ tabs[, rdb_table := sprintf("%s-P%02d-T%02d-%s", prefix, part, tnum, mapply(name
 tabs[, rdb_relationship := fifelse(many, "MANY", "ONE")]
 d[tabs, on = "table_key", `:=`(rdb_table = i.rdb_table, rdb_relationship = i.rdb_relationship)]
 # a MANY group nested inside a repeating document: ef2 keys its rows by the
-# innermost index only (EF2-1), so rows from different schedules can share a TABLE_ID
+# innermost index only (EF2-13), so rows from different schedules can share a TABLE_ID
+# (fixed in ef2 by table_rows(), Nonprofit-Open-Data-Collective/ef2#33)
 d[, nested_repeat := repeat_path != "" & repeat_path != doc & doc %in% doc_repeats]
 
 # ---- 5. variable names ------------------------------------------------------------------------
@@ -257,5 +258,5 @@ message(sprintf("990-T crosswalk draft: %d rows (%d shared header, %d 990-T), %d
                 nrow(out), nrow(hdr_out), nrow(cw), uniqueN(cw$variable_name), nrow(tb_out),
                 sum(tb_out$rdb_relationship == "ONE"), sum(tb_out$rdb_relationship == "MANY")))
 message(sprintf("  by prefix: %s", paste(capture.output(print(d[, .(xpaths = .N, tables = uniqueN(rdb_table)), by = prefix])), collapse = "\n")))
-message(sprintf("  not in a local schema: %d xpaths; nested repeats (EF2-1 risk): %d tables; header xpaths without a 990 mapping: %d",
+message(sprintf("  not in a local schema: %d xpaths; nested repeats (EF2-13): %d tables; header xpaths without a 990 mapping: %d",
                 sum(!d$in_schema), uniqueN(d[nested_repeat == TRUE, rdb_table]), length(hdr_unmapped)))
