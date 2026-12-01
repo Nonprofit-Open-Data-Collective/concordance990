@@ -48,10 +48,13 @@ and is not yet part of the component tables in `inst/extdata/src/`.
   high-use T9 and TA names before merging into the component tables.
 - **Groups that repeat inside a repeating form.** In 30 tables, a group repeats
   inside a form that itself repeats (e.g. Schedule A Part X officers, Form 4562
-  property rows when a return has two 4562s). ef2 keys those rows by the
-  innermost index only (EF2-1). In the TY2023 trial build about 1,200 cells
-  would be dropped (`check-990t.csv`). The fix belongs in ef2's `TABLE_ID`, not
-  in the crosswalk.
+  property rows when a return has two 4562s). ef2 keyed those rows by the
+  innermost index only (EF2-13, "Schedule K copies"), so in the TY2023 trial
+  build about 1,200 cells would be dropped (`check-990t.csv`). The fix is in
+  ef2, not in the crosswalk: Nonprofit-Open-Data-Collective/ef2#33 renumbers
+  the merged rows and adds `PARENT_ID` to nested tables, and drops no cells in
+  TY2021 or TY2023. `check-concordance-990t.R` still counts drops with the old
+  keys.
 - **Form 3800 and 2023+ schemas.** Form 3800 is 1,909 of the 2,863 xpaths. It
   was redesigned for 2023, and no local schema covers the new layout. Those
   fields, and other xpaths missing from the 2020-2022 schemas (1,799 in all),
