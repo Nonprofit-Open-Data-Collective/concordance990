@@ -25,7 +25,7 @@ Preparer firm name line 2
 
 - Scope: SG – 990 and 990-EZ (signature block)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 

@@ -25,7 +25,7 @@ Federal original submission id
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -66,7 +66,7 @@ open flags
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `FilingSecurityInformation/FederalOriginalSubmissionId` | PC | 2016–2020 | 240,527 | 0.0192% |  |
+| x1 | `FilingSecurityInformation/FederalOriginalSubmissionId` | PC | 2016–2020 | 240,533 | 0.0192% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -74,13 +74,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 |  |  |  |  |  |  |  | 57k | 63k | 66k | 54k | 116 |  |  |  |  |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  |  |  |  |  |  |  | 12 | 12 | 12 | 9 | \<1 |  |  |  |  |
-| 990-EZ |  |  |  |  |  |  |  | 16 | 17 | 17 | 14 | \<1 |  |  |  |  |
-| 990-PF |  |  |  |  |  |  |  | 12 | 12 | 11 | 8 | \<1 |  |  |  |  |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 |  |  |  |  |  |  |  | 57k | 63k | 66k | 54k | 122 |  |  |  |  |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  |  |  |  |  |  |  | 12 | 12 | 12 | 9 | \<1 |  |  |  |  |  |
+| 990-EZ |  |  |  |  |  |  |  | 16 | 17 | 17 | 14 | \<1 |  |  |  |  |  |
+| 990-PF |  |  |  |  |  |  |  | 12 | 12 | 11 | 8 | \<1 |  |  |  |  |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -94,12 +95,13 @@ the exact count.
 | 990    | 118,956 | 20             | 20      |
 | 990-EZ | 89,823  | 20             | 20      |
 | 990-PF | 31,748  | 20             | 20      |
+| 990-T  | 6       | 20             | 20      |
 
 ### Most common values
 
 | Value                  | Filings | Share |
 |------------------------|---------|-------|
-| `9650632017224qhny5mq` | 6       | 2.6%  |
+| `9650632017224qhny5mq` | 6       | 2.5%  |
 
 ## Example filings
 
@@ -107,7 +109,7 @@ the exact count.
 |----|----|----|----|----|----|
 | 2020 | 990 | x1 | TOTOWA BOROUGH VOLUNTEER FIRE COMPANY N… | 204834202104603wwmrt | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202131739349301213_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_IRS_SEC_SUBMISSION_ID, report type *text*. Source:

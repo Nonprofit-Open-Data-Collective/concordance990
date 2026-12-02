@@ -25,7 +25,7 @@ Preparer firm city
 
 - Scope: SG – 990 and 990-EZ (signature block)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -33,11 +33,11 @@ Preparer firm city
 
 xpaths observed / mapped
 
-6.5M
+6.6M
 
 filings with a value
 
-2009–2024
+2009–2025
 
 tax years observed
 
@@ -64,8 +64,8 @@ No flags.
 | x2 | `PreparerFirm/PreparerFirmForeignAddress/City` | PC | 2009–2012 | 87 | 0.00957% |  |
 | x3 | `PreparerFirmGrp/PreparerUSAddress/City` | PC | 2013–2013 | 329,678 | 94.4% |  |
 | x4 | `PreparerFirmGrp/PreparerForeignAddress/City` | PC | 2013–2013 | 81 | 0.0232% |  |
-| x5 | `PreparerFirmGrp/PreparerUSAddress/CityNm` | PC | 2014–2024 | 5,388,533 | 85.8% |  |
-| x6 | `PreparerFirmGrp/PreparerForeignAddress/CityNm` | PC | 2014–2024 | 2,422 | 0.0454% |  |
+| x5 | `PreparerFirmGrp/PreparerUSAddress/CityNm` | PC | 2014–2025 | 5,499,177 | 85.8% |  |
+| x6 | `PreparerFirmGrp/PreparerForeignAddress/CityNm` | PC | 2014–2025 | 2,462 | 0.0454% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -73,18 +73,19 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 | 47k | 195k | 258k | 296k |  |  |  |  |  |  |  |  |  |  |  |  |
-| x2 | 6 | 22 | 29 | 30 |  |  |  |  |  |  |  |  |  |  |  |  |
-| x3 |  |  |  |  | 330k |  |  |  |  |  |  |  |  |  |  |  |
-| x4 |  |  |  |  | 81 |  |  |  |  |  |  |  |  |  |  |  |
-| x5 |  |  |  |  |  | 368k | 395k | 414k | 445k | 470k | 490k | 549k | 578k | 593k | 597k | 490k |
-| x6 |  |  |  |  |  | 111 | 88 | 142 | 154 | 204 | 225 | 284 | 307 | 323 | 325 | 259 |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 | 94 | 95 | 96 | 96 | 96 | 96 | 96 | 96 | 97 | 96 | 96 | 93 | 93 | 93 | 92 | 92 |
-| 990-EZ | 88 | 90 | 92 | 92 | 93 | 93 | 93 | 93 | 93 | 93 | 91 | 87 | 78 | 77 | 77 | 75 |
-| 990-PF | 85 | 87 | 88 | 91 | 91 | 90 | 91 | 91 | 92 | 92 | 91 | 90 | 90 | 89 | 89 | 89 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 | 47k | 195k | 258k | 296k |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| x2 | 6 | 22 | 29 | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| x3 |  |  |  |  | 330k |  |  |  |  |  |  |  |  |  |  |  |  |
+| x4 |  |  |  |  | 81 |  |  |  |  |  |  |  |  |  |  |  |  |
+| x5 |  |  |  |  |  | 368k | 395k | 414k | 445k | 470k | 490k | 571k | 601k | 614k | 619k | 510k | 3.8k |
+| x6 |  |  |  |  |  | 111 | 88 | 142 | 154 | 204 | 225 | 291 | 313 | 330 | 334 | 268 | 2 |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 | 94 | 95 | 96 | 96 | 96 | 96 | 96 | 96 | 97 | 96 | 96 | 93 | 93 | 93 | 92 | 92 |  |
+| 990-EZ | 88 | 90 | 92 | 92 | 93 | 93 | 93 | 93 | 93 | 93 | 91 | 87 | 78 | 77 | 77 | 75 |  |
+| 990-PF | 85 | 87 | 88 | 91 | 91 | 90 | 91 | 91 | 92 | 92 | 91 | 90 | 90 | 89 | 89 | 89 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | 95 | 95 | 95 | 95 | 95 | 95 |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -98,25 +99,26 @@ the exact count.
 | 990    | 3,638,513 | 9              | 22      |
 | 990-EZ | 1,842,560 | 9              | 22      |
 | 990-PF | 1,035,983 | 9              | 22      |
+| 990-T  | 110,684   | 9              | 22      |
 
 ### Most common values
 
 | Value      | Filings | Share |
 |------------|---------|-------|
-| `NEW YORK` | 131,131 | 25.2% |
+| `NEW YORK` | 135,226 | 25.2% |
 
 ## Example filings
 
 | Tax year | Return | Xpath | Organization | Value |  |
 |----|----|----|----|----|----|
-| 2024 | 990EZ | x6 | CLEAN ENERGY ASSOCIATION OF NEW MEXICO | LANGLEY | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202533189349204358_public.xml) |
-| 2024 | 990EZ | x5 | SAINT CLAIR HOUSE INC | CLEVELAND | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202521329349201597_public.xml) |
+| 2025 | 990T | x6 | St Joseph's Healthcare Foundation Hamil… | HAMILTON | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202632249339300403_public.xml) |
+| 2025 | 990T | x5 | THE HAROLD BANKS JUNIOR GOLF FOUNDATION | Little Rock | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202621009339300212_public.xml) |
 | 2013 | 990 | x4 | Centro De Servicios Primarios De Salud … | San Juan | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201443109349300809_public.xml) |
 | 2013 | 990EZ | x3 | MARSHALLTOWN AREA BOARD OF REALTORS | MARSHALLTOWN | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201430439349200608_public.xml) |
 | 2012 | 990 | x2 | YESHIVAT ASHREINU INC | BET SHEMESH | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201521279349301277_public.xml) |
 | 2012 | 990 | x1 | SOL PRICE RETAILINGSERVICE SCHOLARSHIP … | SAN DIEGO | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201430289349300128_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_02_PREP_FIRM_ADDR_CITY, report type *text*. Source:

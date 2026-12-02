@@ -27,7 +27,7 @@ concordance.csv](https://nonprofit-open-data-collective.github.io/concordance990
 
 Download matching rows
 
-9,326 xpaths · 24 columns · 5.4 MB · concordance990 2.0.3
+12,189 xpaths · 24 columns · 6.6 MB · concordance990 2.0.3
 
 The table could not be loaded. Download the file with the button above.
 

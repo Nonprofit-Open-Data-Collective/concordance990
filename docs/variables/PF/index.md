@@ -52,7 +52,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`PF_01_EXP_INT_ADJ_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_INT_ADJ_NET.md) | Interest - adjusted net income | amount | 35k | ⚠ fail |
 | [`PF_01_EXP_INT_BOOKS`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_INT_BOOKS.md) | Interest - revenue and expenses per books | amount | 76k | ▲ warn |
 | [`PF_01_EXP_INT_DISBMT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_INT_DISBMT.md) | Interest - disbursements for charitable purposes | amount | 216k |  |
-| [`PF_01_EXP_INT_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_INT_NET.md) | Interest - net investment income | amount | 67k |  |
+| [`PF_01_EXP_INT_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_INT_NET.md) | Interest - net investment income | amount | 67k | ▲ warn |
 | [`PF_01_EXP_LEGAL_BEN_ADJ_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_LEGAL_BEN_ADJ_NET.md) | Legal fees - adjusted net income | amount | 89k |  |
 | [`PF_01_EXP_LEGAL_BEN_BOOKS`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_LEGAL_BEN_BOOKS.md) | Legal fees - revenue and expenses per books | amount | 245k |  |
 | [`PF_01_EXP_LEGAL_BEN_DISBMT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_EXP_LEGAL_BEN_DISBMT.md) | Legal fees - disbursements for charitable purposes | amount | 316k | ▲ warn |
@@ -116,7 +116,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`PF_01_REV_OTH_INCOME_ADJ_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_OTH_INCOME_ADJ_NET.md) | Other income - adjusted net income | amount | 101k |  |
 | [`PF_01_REV_OTH_INCOME_BOOKS`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_OTH_INCOME_BOOKS.md) | Other income - revenue and expenses per books | amount | 357k |  |
 | [`PF_01_REV_OTH_INCOME_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_OTH_INCOME_NET.md) | Other income - net investment income | amount | 228k | ▲ warn |
-| [`PF_01_REV_RENTAL_NET_INCOME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_RENTAL_NET_INCOME.md) | Net Rental Income or Los | amount | 48k |  |
+| [`PF_01_REV_RENTAL_NET_INCOME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_RENTAL_NET_INCOME.md) | Net Rental Income or Los | amount | 48k | ▲ warn |
 | [`PF_01_REV_RENT_GRO_ADJ_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_RENT_GRO_ADJ_NET.md) | Gross rents - adjusted net income | amount | 27k |  |
 | [`PF_01_REV_RENT_GRO_BOOKS`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_RENT_GRO_BOOKS.md) | Gross rents - revenue and expenses per books | amount | 48k |  |
 | [`PF_01_REV_RENT_GRO_NET`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_01_REV_RENT_GRO_NET.md) | Gross rents - net investment income | amount | 43k |  |
@@ -201,7 +201,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`PF_02_LIAB_GRANT_EOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_GRANT_EOY_BV.md) | Grants payable - book value, end of year | amount | 50k |  |
 | [`PF_02_LIAB_LOAN_OFF_BOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_LOAN_OFF_BOY_BV.md) | Loans from officers - book value, beginning of year | amount | 47k |  |
 | [`PF_02_LIAB_LOAN_OFF_EOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_LOAN_OFF_EOY_BV.md) | Loans from officers - book value, end of year | amount | 90k | ▲ warn 1 open flag |
-| [`PF_02_LIAB_MTG_NOTE_BOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_MTG_NOTE_BOY_BV.md) | Mortgages and notes payable - book value, beginning of year | amount | 17k |  |
+| [`PF_02_LIAB_MTG_NOTE_BOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_MTG_NOTE_BOY_BV.md) | Mortgages and notes payable - book value, beginning of year | amount | 17k | ▲ warn |
 | [`PF_02_LIAB_MTG_NOTE_EOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_MTG_NOTE_EOY_BV.md) | Mortgages and notes payable - book value, end of year | amount | 83k | ▲ warn 1 open flag |
 | [`PF_02_LIAB_OTH_BOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_OTH_BOY_BV.md) | Other liabilities - book value, beginning of year | amount | 161k | ▲ warn |
 | [`PF_02_LIAB_OTH_EOY_BV`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_02_LIAB_OTH_EOY_BV.md) | Other liabilities - book value, end of year | amount | 163k | ▲ warn |
@@ -579,7 +579,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`PF_13_EXCESS_DIST_PYZ_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_EXCESS_DIST_PYZ_TOT.md) | TotalExcessDistriCarryover | amount | 893k |  |
 | [`PF_13_UNDIST_INCOME_CORPUS_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_UNDIST_INCOME_CORPUS_TOT.md) | Total Corpus | amount | 951k |  |
 | [`PF_13_UNDIST_INCOME_CY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_UNDIST_INCOME_CY.md) | Undistributed Income for Current Year | amount | 1.1M |  |
-| [`PF_13_UNDIST_INCOME_PY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_UNDIST_INCOME_PY.md) | Undistributed Income Prior Year | amount | 725k |  |
+| [`PF_13_UNDIST_INCOME_PY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_UNDIST_INCOME_PY.md) | Undistributed Income Prior Year | amount | 725k | ▲ warn |
 | [`PF_13_UNDIST_INCOME_PYZ_REMAIN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_UNDIST_INCOME_PYZ_REMAIN.md) | Prior years' undistributed income (line 2b minus line 4b) | amount | 663k | ▲ warn |
 | [`PF_13_UNDIST_INCOME_PYZ_TAX`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_UNDIST_INCOME_PYZ_TAX.md) | Prior Year's Deficiency or Tax | amount | 577k |  |
 | [`PF_13_UNDIST_INCOME_PYZ_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/PF/PF_13_UNDIST_INCOME_PYZ_TOT.md) | Total for Prior Years | amount | 618k | ▲ warn |

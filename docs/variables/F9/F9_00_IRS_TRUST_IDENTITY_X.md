@@ -25,7 +25,7 @@ Identity assurance level
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -33,7 +33,7 @@ Identity assurance level
 
 xpaths observed / mapped
 
-1.3M
+1.4M
 
 filings with a value
 
@@ -41,7 +41,7 @@ filings with a value
 
 tax years observed
 
-1
+2
 
 open flags
 
@@ -59,12 +59,13 @@ open flags
 | Flag | Severity | Xpath | Detail | Review |
 |----|----|----|----|----|
 | `INCIDENCE_BREAK` | ▲ warn | (variable) | 990 fill rate changes up to 4.8x year-on-year (in 2023) | open |
+| `INCIDENCE_BREAK` | ▲ warn | (variable) | 990T fill rate changes up to 6.9x year-on-year (in 2023) | open |
 
 ## Xpaths
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `AdditionalFilerInformation/TrustedCustomerGrp/IdentityAssuranceLevelCd` | PC | 2020–2023 | 1,333,052 | 17.9% |  |
+| x1 | `AdditionalFilerInformation/TrustedCustomerGrp/IdentityAssuranceLevelCd` | PC | 2020–2023 | 1,384,609 | 17.9% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -72,13 +73,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 |  |  |  |  |  |  |  |  |  |  |  | 396k | 412k | 402k | 123k |  |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  |  |  |  |  |  |  |  |  |  |  | 68 | 67 | 63 | 13 |  |
-| 990-EZ |  |  |  |  |  |  |  |  |  |  |  | 65 | 58 | 54 | 22 |  |
-| 990-PF |  |  |  |  |  |  |  |  |  |  |  | 59 | 58 | 56 | 25 |  |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 |  |  |  |  |  |  |  |  |  |  |  | 412k | 430k | 417k | 125k |  |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  |  |  |  |  |  |  |  |  |  |  | 68 | 67 | 63 | 13 |  |  |
+| 990-EZ |  |  |  |  |  |  |  |  |  |  |  | 65 | 58 | 54 | 22 |  |  |
+| 990-PF |  |  |  |  |  |  |  |  |  |  |  | 59 | 58 | 56 | 25 |  |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | 73 | 73 | 67 | 10 |  |  |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -92,12 +94,13 @@ the exact count.
 | 990    | 712,465 | 4              | 4       |
 | 990-EZ | 384,192 | 4              | 4       |
 | 990-PF | 236,395 | 4              | 4       |
+| 990-T  | 51,557  | 4              | 4       |
 
 ### Most common values
 
 | Value  | Filings   | Share  |
 |--------|-----------|--------|
-| `IAL1` | 1,332,604 | 100.0% |
+| `IAL1` | 1,384,161 | 100.0% |
 
 ## Example filings
 
@@ -105,7 +108,7 @@ the exact count.
 |----|----|----|----|----|----|
 | 2023 | 990 | x1 | WESTGATE HOMEOWNERS ASSOCIATION INC | IAL1 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202430969349300628_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_IRS_TRUST_IDENTITY_X, report type *text*. Source:

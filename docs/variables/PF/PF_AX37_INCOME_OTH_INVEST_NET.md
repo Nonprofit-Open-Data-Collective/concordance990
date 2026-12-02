@@ -53,7 +53,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ✓ pass | No sudden change in the median between adjacent years | largest change 3.4x (OtherIncomeSchedule2/OtherIncomeDetail/NetInvestmentIncomeAmt, 990PF, TY2023) |
+| ✓ pass | No sudden change in the median between adjacent years | largest change 4.9x (OtherIncomeSchedule2/OtherIncomeDetail/NetInvestmentIncomeAmt, 990PF, TY2024) |
 | ✓ pass | Pooled xpaths are on the same scale (same return type) | largest ratio of medians between xpaths: 1.2x |
 | ⓘ info | Sign convention | 15.0% of values are negative (fine for net amounts) |
 

@@ -24,6 +24,7 @@ part and schedule:
 ## For partner packages
 
 ``` r
+
 # install.packages("remotes")
 remotes::install_github("Nonprofit-Open-Data-Collective/concordance990")
 
@@ -81,6 +82,7 @@ has the details.
     does not replay exactly, or a validation rule fails:
 
     ``` r
+
     source("data-raw/build-concordance.R")   # concordance.csv/.xlsx, concordance-990pf.csv, v1 crosswalk
     devtools::test()
     ```

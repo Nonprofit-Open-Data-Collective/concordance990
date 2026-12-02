@@ -30,11 +30,11 @@ variable belongs to exactly one table.
 
 | File | Key | Rows | Holds |
 |:---|:---|:---|:---|
-| forms.csv | form_id | 18 | Forms and schedules, with the XML root elements of each |
-| parts.csv | part_id | 113 | Parts of each form (Part I, Part II, …), with titles |
-| tables.csv | table_id | 212 | Relational tables: part, cardinality (ONE / MANY) |
-| variables.csv | variable_name | 3,366 | Variables: table, label, description, data type, scope, location code, list-valued flag |
-| xpaths.csv | xpath | 9,326 | Xpaths: variable, form line, schema versions and other xpath-level metadata |
+| forms.csv | form_id | 21 | Forms and schedules, with the XML root elements of each |
+| parts.csv | part_id | 142 | Parts of each form (Part I, Part II, …), with titles |
+| tables.csv | table_id | 365 | Relational tables: part, cardinality (ONE / MANY) |
+| variables.csv | variable_name | 6,229 | Variables: table, label, description, data type, scope, location code, list-valued flag |
+| xpaths.csv | xpath | 12,189 | Xpaths: variable, form line, schema versions and other xpath-level metadata |
 | xpath_overrides.csv | xpath + field | 2,368 | Where one xpath of a variable differs from the variable value (kept from v1) |
 | families.csv | family_id | 2 | Groups of alternate versions of one form line (e.g. \_V2 variables) |
 | xpath_forms.csv | xpath + form_id | 16 | Form-specific mappings for returns parsed as a separate database |
@@ -65,22 +65,24 @@ A table (`rdb_table`) is the unit a parser writes:
   explanations.
 
 ``` r
+
 cc_tables()[, .N, by = .(form = form_id, cardinality)][order(form, cardinality)][1:8]
-#>       form cardinality     N
-#>     <char>      <char> <int>
-#> 1:    F990        MANY     9
-#> 2:    F990         ONE    20
-#> 3:  F990PF        MANY    51
-#> 4:  F990PF         ONE    25
-#> 5: SCHED-A        MANY     4
-#> 6: SCHED-A         ONE     6
-#> 7: SCHED-B        MANY     3
-#> 8: SCHED-B         ONE     2
+#>            form cardinality     N
+#>          <char>      <char> <int>
+#> 1:         F990        MANY     9
+#> 2:         F990         ONE    20
+#> 3:       F990PF        MANY    51
+#> 4:       F990PF         ONE    25
+#> 5:        F990T        MANY     4
+#> 6:        F990T         ONE     5
+#> 7: F990T-ATTACH        MANY   118
+#> 8: F990T-ATTACH         ONE     8
 ```
 
 ### variables.csv
 
 ``` r
+
 cc_variables()[variable_name %in% c("F9_08_REV_TOT_CY", "F9_06_DISCLOSURE_STATES_FILED"),
                .(variable_name, table_id, label, data_type_simple, variable_scope, multi_value)]
 #>                    variable_name              table_id
@@ -148,8 +150,9 @@ being lost. The build applies overrides after the join. Resolving a
 conflict means deleting its override row, with a change-log entry.
 
 ``` r
+
 cc_xpaths()[, .N]; read_src()$xpath_overrides[, .N, by = field][order(-N)]
-#> [1] 9326
+#> [1] 12189
 #>                   field     N
 #>                  <char> <int>
 #> 1:          description  2031
@@ -169,6 +172,7 @@ to PF variables. An xpath has one primary mapping in `xpaths.csv`;
 `concordance(form = "F990PF")`.
 
 ``` r
+
 read_src()$xpath_forms[1:3]
 #>                                                                                     xpath
 #>                                                                                    <char>
@@ -198,6 +202,7 @@ read_src()$xpath_forms[1:3]
 ## Reading the tables
 
 ``` r
+
 x <- merge(cc_xpaths()[, .(xpath, variable_name)],
            cc_variables()[, .(variable_name, table_id, label)], by = "variable_name")
 x <- merge(x, cc_tables()[, .(table_id, cardinality, part_id)], by = "table_id")

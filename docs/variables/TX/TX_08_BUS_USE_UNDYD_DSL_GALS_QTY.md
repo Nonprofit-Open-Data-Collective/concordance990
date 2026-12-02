@@ -1,0 +1,104 @@
+# TX_08_BUS_USE_UNDYD_DSL_GALS_QTY
+
+[Variable
+pages](https://nonprofit-open-data-collective.github.io/concordance990/variables/index.md)
+· IRS 990 Master Concordance
+
+# TX_08_BUS_USE_UNDYD_DSL_GALS_QTY
+
+Use of undyed diesel fuel in buses
+
+- Description: Use of undyed diesel fuel in buses
+
+- Table:
+
+  [`TX-P08-T00-F4136`](https://nonprofit-open-data-collective.github.io/concordance990/articles/data-dictionary-990t.html#tx-p08-t00-f4136)
+  (one)
+
+- Part: Form 4136 - Credit for Federal Tax Paid on Fuels
+
+- Location:
+
+  `F990-T-IRS4136-PART-08-LINE-03D`
+
+- Type: text
+
+- Scope: T – 990-T
+
+- Database: F990T
+
+- Forms: TX
+
+1 / 1
+
+xpaths observed / mapped
+
+5
+
+filings with a value
+
+2020–2022
+
+tax years observed
+
+0
+
+open flags
+
+## Checks
+
+### Value checks
+
+| Result | Value check | Detail |
+|----|----|----|
+| ▲ warn | Values are text, not numbers | 100% of values are numeric |
+| ✓ pass | No sign of truncation | longest values do not sit at a common field limit |
+
+No flags.
+
+## Xpaths
+
+|  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
+|----|----|----|----|----|----|----|
+| x1 | `IRS4136/BusUseOfUndyedDieselGalsQty` | TX | 2020–2022 | 5 | 0.00884% |  |
+
+**% filers**: percent of in-scope filers whose return has the xpath, in
+its latest year. **Repeats in**: share of filings where the element
+occurs more than once.
+
+## Coverage by tax year
+
+| Filings | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|
+| x1 | 1 | 2 | 2 |  |  |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |
+| 990-T | \<1 | \<1 | \<1 |  |  |  |
+
+Filings with a value, by xpath (rows, numbered as in the xpath table)
+and tax year. A change of row from one year to the next is usually the
+IRS renaming the element (most were renamed in 2013). Hover a cell for
+the exact count.
+
+## Values
+
+| Return | Filings | Average length | Longest |
+|--------|---------|----------------|---------|
+| 990-T  | 5       | 4              | 5       |
+
+### Most common values
+
+| Value  | Filings | Share |
+|--------|---------|-------|
+| `3475` | 1       | 20.0% |
+
+## Example filings
+
+| Tax year | Return | Xpath | Organization | Value |  |
+|----|----|----|----|----|----|
+| 2022 | 990T | x1 | ZIA THERAPY CENTER INC | 1380 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202343569339300604_public.xml) |
+
+Evidence: e-filed returns TY2020–2025, built 2026-09-23 from the ef2
+DuckDB builds. Checks and flags are recomputed for the current
+concordance; reviewer decisions come from `validation_log.csv`. Variable
+TX_08_BUS_USE_UNDYD_DSL_GALS_QTY, report type *text*. Source:
+[concordance990](https://github.com/Nonprofit-Open-Data-Collective/concordance990).

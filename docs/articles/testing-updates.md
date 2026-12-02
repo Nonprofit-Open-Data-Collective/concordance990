@@ -13,6 +13,7 @@ applies twelve rules to the component tables; all are enforced, so a
 violation stops the build and fails the tests.
 
 ``` r
+
 knitr::kable(validation_summary()[, .(rule, status, violations, description)])
 ```
 
@@ -55,6 +56,7 @@ raises flags and
 runs the checks shown in the per-variable validation reports.
 
 ``` r
+
 knitr::kable(issue_catalog[, .(check, severity, name)])
 ```
 
@@ -121,6 +123,7 @@ codes. Reviewed cases are recorded in
 `inst/extdata/validation/validation_log.csv`, one row per decision:
 
 ``` r
+
 vl <- read_validation_log()
 vl[, .N, by = status]
 #>      status     N
@@ -174,6 +177,7 @@ The fixes so far are scripts in `data-raw/fixes/`. Each step edits the
 tables and logs its own changes:
 
 ``` r
+
 source("data-raw/fixes/_helpers.R")   # fix_step(), rename_variable(), remap_xpaths(), ...
 
 fix_step(function(s) {
@@ -187,6 +191,7 @@ fix_step(function(s) {
 ### By hand
 
 ``` r
+
 # 1. edit inst/extdata/src/*.csv
 # 2. draft change-log rows for the edits, then fill in reason and evidence
 devtools::load_all()
@@ -196,6 +201,7 @@ draft_changes(author = "Your Name", reason = "...", evidence = "...", write = TR
 ### Then
 
 ``` r
+
 source("data-raw/build-concordance.R")   # checks the log and the rules, writes the files
 devtools::test()
 ```
@@ -207,6 +213,7 @@ request.
 ### Change types
 
 ``` r
+
 change_types
 #>  [1] "add"              "remove"           "add_column"       "remove_column"   
 #>  [5] "remap"            "rename"           "retype"           "relabel"         

@@ -25,7 +25,7 @@ Disaster relief text
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -33,15 +33,15 @@ Disaster relief text
 
 xpaths observed / mapped
 
-6.1k
+6.4k
 
 filings with a value
 
-2009–2024
+2009–2025
 
 tax years observed
 
-2
+3
 
 open flags
 
@@ -60,13 +60,14 @@ open flags
 |----|----|----|----|----|
 | `INCIDENCE_BREAK` | ▲ warn | (variable) | 990 fill rate changes up to 17.9x year-on-year (in 2011,2012,2016,2017) | open |
 | `INCIDENCE_BREAK` | ▲ warn | (variable) | 990PF fill rate changes up to 7.5x year-on-year (in 2016,2017,2020) | open |
+| `INCIDENCE_BREAK` | ▲ warn | (variable) | 990T fill rate changes up to 6.5x year-on-year (in 2025) | open |
 
 ## Xpaths
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
 | x1 | `DisasterRelief` | PC | 2009–2012 | 242 | 0.0108% |  |
-| x2 | `DisasterReliefTxt` | PC | 2013–2024 | 5,903 | 0.366% |  |
+| x2 | `DisasterReliefTxt` | PC | 2013–2025 | 6,155 | 0.366% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -74,14 +75,15 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 | 3 | 16 | 189 | 34 |  |  |  |  |  |  |  |  |  |  |  |  |
-| x2 |  |  |  |  | 38 | 67 | 30 | 265 | 58 | 59 | 230 | 703 | 425 | 821 | 1.1k | 2.1k |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
-| 990-EZ | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
-| 990-PF | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | 1 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 | 3 | 16 | 189 | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| x2 |  |  |  |  | 38 | 67 | 30 | 265 | 58 | 59 | 230 | 766 | 436 | 850 | 1.2k | 2.2k | 3 |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-EZ | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-PF | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | 1 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -95,21 +97,22 @@ the exact count.
 | 990    | 2,455   | 30             | 100     |
 | 990-EZ | 1,434   | 31             | 100     |
 | 990-PF | 2,256   | 29             | 100     |
+| 990-T  | 252     | 26             | 100     |
 
 ### Most common values
 
 | Value                     | Filings | Share |
 |---------------------------|---------|-------|
-| `LOS ANGELES COUNTY FIRE` | 349     | 14.4% |
+| `LOS ANGELES COUNTY FIRE` | 364     | 14.2% |
 
 ## Example filings
 
 | Tax year | Return | Xpath | Organization | Value |  |
 |----|----|----|----|----|----|
-| 2024 | 990EZ | x2 | Toll Foundation | Los Angeles County Fires | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202503149349202230_public.xml) |
+| 2025 | 990T | x2 | HaOhr Hamufatz Inc | LOS ANGELES FIRES & WINDSTORM | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202612029339300211_public.xml) |
 | 2012 | 990 | x1 | ASSOCIATION OF LEGAL ADMINISTRATORS | EXTENDED UNTIL 11/15/13 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201303169349303050_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_DISASTER_RELIEF, report type *text*. Source:

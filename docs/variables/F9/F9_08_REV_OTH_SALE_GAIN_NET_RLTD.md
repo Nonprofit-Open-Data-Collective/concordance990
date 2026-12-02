@@ -52,7 +52,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ▲ warn | No sudden change in the median between adjacent years | largest change 5.2x (IRS990/NetGainOrLossInvestments/RelatedOrExemptFunctionIncome, 990, TY2012) |
+| ▲ warn | No sudden change in the median between adjacent years | largest change 94.2x (IRS990/NetGainOrLossInvestmentsGrp/RelatedOrExemptFuncIncomeAmt, 990, TY2024) |
 | ▲ warn | Pooled xpaths are on the same scale (same return type) | medians differ 3.6x (990: IRS990/NetGainOrLossInvestmentsGrp/RelatedOrExemptFuncIncomeAmt vs IRS990/NetGainOrLossInvestments/RelatedOrExemptFunctionIncome) |
 | ⓘ info | Sign convention | 28.9% of values are negative (fine for net amounts) |
 

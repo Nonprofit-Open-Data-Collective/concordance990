@@ -53,7 +53,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ▲ warn | No sudden change in the median between adjacent years | largest change 15.7x (IRS990PF/PrivateOperatingFoundationsGrp/LessorAdjNetIncmMinInvstRetGrp/Year3Amt, 990PF, TY2022) |
+| ▲ warn | No sudden change in the median between adjacent years | largest change 16.0x (IRS990PF/PrivateOperatingFoundationsGrp/LessorAdjNetIncmMinInvstRetGrp/Year3Amt, 990PF, TY2024) |
 | ▲ warn | Pooled xpaths are on the same scale (same return type) | medians differ 3.2x (990PF: IRS990PF/PrivateOperatingFoundations/LessorAdjNetIncmMinInvstReturn/Year3 vs IRS990PF/PrivateOperatingFoundationsGrp/LessorAdjNetIncmMinInvstRetGrp/Year3Amt) |
 | ⓘ info | Sign convention | 0.0% of values are negative (fine for net amounts) |
 

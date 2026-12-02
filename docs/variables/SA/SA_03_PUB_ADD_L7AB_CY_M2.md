@@ -54,7 +54,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ▲ warn | No sudden change in the median between adjacent years | largest change 5.0x (IRS990ScheduleA/SubstAndDsqlfyPrsnsTotGrp/CurrentTaxYearMinus2YearsAmt, 990EZ, TY2017) |
+| ▲ warn | No sudden change in the median between adjacent years | largest change 8.0x (IRS990ScheduleA/SubstAndDsqlfyPrsnsTotGrp/CurrentTaxYearMinus2YearsAmt, 990, TY2024) |
 | ✓ pass | Pooled xpaths are on the same scale (same return type) | largest ratio of medians between xpaths: 2.6x |
 | ⓘ info | Sign convention | 0.0% of values are negative (fine for net amounts) |
 

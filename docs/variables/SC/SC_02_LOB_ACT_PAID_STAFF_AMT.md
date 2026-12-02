@@ -80,7 +80,7 @@ No values observed.
 
 No examples.
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 SC_02_LOB_ACT_PAID_STAFF_AMT, report type *amount*. Source:

@@ -25,7 +25,7 @@ Preparer firm EIN
 
 - Scope: SG – 990 and 990-EZ (signature block)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -33,11 +33,11 @@ Preparer firm EIN
 
 xpaths observed / mapped
 
-4.9M
+5.0M
 
 filings with a value
 
-2009–2024
+2009–2025
 
 tax years observed
 
@@ -68,7 +68,7 @@ open flags
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
 | x1 | `PreparerFirm/EIN` | PC | 2009–2012 | 223,564 | 40.1% |  |
-| x2 | `PreparerFirmGrp/PreparerFirmEIN` | PC | 2013–2024 | 4,638,257 | 80.8% |  |
+| x2 | `PreparerFirmGrp/PreparerFirmEIN` | PC | 2013–2025 | 4,746,394 | 80.8% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -76,14 +76,15 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 | 15 | 291 | 98k | 126k |  |  |  |  |  |  |  |  |  |  |  |  |
-| x2 |  |  |  |  | 188k | 230k | 249k | 265k | 359k | 381k | 399k | 448k | 541k | 555k | 562k | 461k |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  | \<1 | 41 | 45 | 60 | 64 | 65 | 66 | 80 | 80 | 80 | 77 | 87 | 87 | 88 | 87 |
-| 990-EZ |  | \<1 | 23 | 31 | 44 | 51 | 51 | 52 | 71 | 71 | 71 | 68 | 74 | 73 | 72 | 70 |
-| 990-PF | 1 | 1 | 38 | 41 | 49 | 57 | 58 | 59 | 75 | 76 | 75 | 75 | 82 | 82 | 82 | 82 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 | 15 | 291 | 98k | 126k |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| x2 |  |  |  |  | 188k | 230k | 249k | 265k | 359k | 381k | 399k | 469k | 563k | 576k | 584k | 480k | 3.7k |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  | \<1 | 41 | 45 | 60 | 64 | 65 | 66 | 80 | 80 | 80 | 77 | 87 | 87 | 88 | 87 |  |
+| 990-EZ |  | \<1 | 23 | 31 | 44 | 51 | 51 | 52 | 71 | 71 | 71 | 68 | 74 | 73 | 72 | 70 |  |
+| 990-PF | 1 | 1 | 38 | 41 | 49 | 57 | 58 | 59 | 75 | 76 | 75 | 75 | 82 | 82 | 82 | 82 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | 90 | 93 | 93 | 93 | 93 | 93 |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -94,7 +95,7 @@ the exact count.
 
 | Format      | Filings   | Share  |
 |-------------|-----------|--------|
-| `999999999` | 4,861,821 | 100.0% |
+| `999999999` | 4,969,958 | 100.0% |
 
 Format of the values: `9` a digit, `A` a letter.
 
@@ -102,10 +103,10 @@ Format of the values: `9` a digit, `A` a letter.
 
 | Tax year | Return | Xpath | Organization | Value |  |
 |----|----|----|----|----|----|
-| 2024 | 990EZ | x2 | THE CREATIVES PROJECT INC | 581253395 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202510859349201521_public.xml) |
+| 2025 | 990T | x2 | THE ALFRED E MANN FOUNDATION FOR | 390859910 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202642249339301259_public.xml) |
 | 2012 | 990EZ | x1 | ART FORMS & THEATRE CONCEPTS INC | 570857434 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201300869349200115_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_02_PREP_FIRM_EIN, report type *identifier*. Source:

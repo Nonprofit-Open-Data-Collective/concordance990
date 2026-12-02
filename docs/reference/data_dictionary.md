@@ -12,14 +12,15 @@ Part III program tables) has one row per table.
 ## Usage
 
 ``` r
-data_dictionary(form = c("F990", "F990PF"))
+data_dictionary(form = c("F990", "F990PF", "F990T"))
 ```
 
 ## Arguments
 
 - form:
 
-  `"F990"` (990 and 990-EZ with their schedules) or `"F990PF"`.
+  `"F990"` (990 and 990-EZ with their schedules), `"F990PF"` or
+  `"F990T"` (990-T with its Schedule A and the forms filed with it).
 
 ## Value
 

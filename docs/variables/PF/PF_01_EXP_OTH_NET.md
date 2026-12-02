@@ -52,7 +52,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ✓ pass | No sudden change in the median between adjacent years | largest change 1.3x (IRS990PF/AnalysisOfRevenueAndExpenses/OtherExpensesNetInvstIncmAmt, 990PF, TY2017) |
+| ✓ pass | No sudden change in the median between adjacent years | largest change 1.3x (IRS990PF/AnalysisOfRevenueAndExpenses/OtherExpensesNetInvstIncmAmt, 990PF, TY2024) |
 | ✓ pass | Pooled xpaths are on the same scale (same return type) | largest ratio of medians between xpaths: 1.3x |
 | ⓘ info | Sign convention | 0.2% of values are negative (fine for net amounts) |
 

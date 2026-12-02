@@ -23,6 +23,7 @@ dictionary pages are built from it too, so the three always agree.
 A variable prints as a record card:
 
 ``` r
+
 print(dd("F9_01_REV_TOT_CY"))
 #> ── F9_01_REV_TOT_CY ──────────────────────────────────────────────────────────────────────
 #>   Label       Total revenue - current year
@@ -55,6 +56,7 @@ Names are matched exactly, then ignoring case, so
 cards:
 
 ``` r
+
 print(dd(c("F9_01_REV_TOT_CY", "F9_01_EXP_TOT_CY"), fields = c("label", "location_code_family")))
 #> ── F9_01_REV_TOT_CY ──────────────────────────────────────────────────────────────────────
 #>   Label       Total revenue - current year
@@ -75,6 +77,7 @@ every xpath pooled into the variable, with the schema years it appears
 in and the percent of filers of that return type who report it:
 
 ``` r
+
 print(dd("F9_01_REV_TOT_CY", xpaths = TRUE))
 #> ── F9_01_REV_TOT_CY ──────────────────────────────────────────────────────────────────────
 #>   Label       Total revenue - current year
@@ -111,6 +114,7 @@ year, a summary of the values, and example filings with links to the
 XML. `report = TRUE` opens it in the browser:
 
 ``` r
+
 dd("F9_01_REV_TOT_CY", report = TRUE)
 ```
 
@@ -118,6 +122,7 @@ dd("F9_01_REV_TOT_CY", report = TRUE)
 gives the address without opening it:
 
 ``` r
+
 variable_page_url("F9_01_REV_TOT_CY")
 #> [1] "https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_01_REV_TOT_CY.html"
 ```
@@ -129,6 +134,7 @@ so they are separate variables linked in a **family**. The card shows
 the family and its definition:
 
 ``` r
+
 print(dd("F9_04_SCHED_B_REQ_X"))
 #> ── F9_04_SCHED_B_REQ_X ───────────────────────────────────────────────────────────────────
 #>   Label       Required to complete Schedule B [x]
@@ -157,6 +163,7 @@ table has one row per filing (`ONE`) or one row per repeated item
 (`MANY`):
 
 ``` r
+
 print(dd("F9-P07-T02-CONTRACTORS"))
 #> ── F9-P07-T02-CONTRACTORS ────────────────────────────────────────────────────────────────
 #> Part VII - Compensation of Officers, Directors, Trustees, Key Employees, Highest
@@ -193,6 +200,7 @@ label to share a line with the other columns, the label moves under each
 row, as above. In a wider console it is a column:
 
 ``` r
+
 print(dd("F9-P07-T02-CONTRACTORS"), n = 4, width = 140)
 #> ── F9-P07-T02-CONTRACTORS ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> Part VII - Compensation of Officers, Directors, Trustees, Key Employees, Highest Compensated Employees, and Independent Contractors | F990
@@ -210,6 +218,7 @@ Long tables show the first 50 variables; `n` changes that.
 `description = TRUE` prints each variable’s description under it:
 
 ``` r
+
 print(dd("F9-P01-T00-SUMMARY"), n = 3, description = TRUE)
 #> ── F9-P01-T00-SUMMARY ────────────────────────────────────────────────────────────────────
 #> Part I - Summary | F990 | one row per filing | 41 variables
@@ -240,17 +249,19 @@ has one.
 A misspelled name is an error that suggests the closest names:
 
 ``` r
+
 dd("F9_00_EIN")
 #> Error:
-#> ! No table or variable 'F9_00_EIN'. Did you mean: F9_00_ORG_EIN, F9_00_AFFIL_EIN, F9_04_DAF_X, F9_04_LTD_X, F9_04_DOA_X?
+#> ! No table or variable 'F9_00_EIN'. Did you mean: F9_00_ORG_EIN, F9_00_AFFIL_EIN, TA_06_EIN, TX_08_EIN, F9_04_DAF_X?
 dd("F9-P01-T00-SUMARY")
 #> Error:
-#> ! No table or variable 'F9-P01-T00-SUMARY'. Did you mean: F9-P01-T00-SUMMARY, F9-P01-T00-SUMMARY-EZ, F9-P00-T00-HEADER, F9-P02-T00-SIGNATURE, F9-P11-T00-ASSETS?
+#> ! No table or variable 'F9-P01-T00-SUMARY'. Did you mean: F9-P01-T00-SUMMARY, F9-P01-T00-SUMMARY-EZ, T9-P01-T00-UBTI, F9-P00-T00-HEADER, F9-P02-T00-SIGNATURE?
 ```
 
 `form` limits the search to one database:
 
 ``` r
+
 dd("PF-P01-T00-REVENUE-EXPENSE", form = "F990")
 #> Error:
 #> ! No table or variable 'PF-P01-T00-REVENUE-EXPENSE' in F990. Did you mean: F9-P08-T02-REVENUE-MISC, F9-P08-T00-REVENUE, F9-P08-T01-REVENUE-PROGRAMS, F9-P09-T00-EXPENSES, SF-P01-T00-FRGN-ACTS?
@@ -260,6 +271,7 @@ One call looks up either tables or variables. To see a variable in its
 table, look up the variable, then its table:
 
 ``` r
+
 v <- dd("F9_06_DISCLOSURE_STATES_FILED")
 v$rdb_table
 #> [1] "F9-P06-T00-GOVERNANCE"
@@ -273,6 +285,7 @@ returns a data.table, one row per variable, so you can filter it, join
 it to your data or write it out:
 
 ``` r
+
 x <- dd("F9-P01-T00-SUMMARY")
 x[variable_scope == "PZ", .(variable_name, label)][1:5]
 #>                variable_name                                                      label
@@ -288,6 +301,7 @@ Once you select columns the result prints as a plain data.table, as
 above. The xpaths are in an attribute:
 
 ``` r
+
 xp <- attr(dd("F9_01_REV_TOT_CY", xpaths = TRUE), "xpaths")
 xp[, .(form_type, earliest_version, latest_version, pct_filers_reporting)]
 #>    form_type earliest_version latest_version pct_filers_reporting
@@ -306,6 +320,7 @@ and pass the names to
 [`dd()`](https://nonprofit-open-data-collective.github.io/concordance990/reference/dd.md):
 
 ``` r
+
 d <- data_dictionary("F990")
 hits <- d[grepl("volunteer", label, ignore.case = TRUE), variable_name]
 print(dd(hits, fields = c("label", "rdb_table")))
@@ -360,6 +375,7 @@ result renders as markdown tables instead of console text, so the same
 call documents variables in a report:
 
 ``` r
+
 dd("F9_01_REV_TOT_CY", xpaths = TRUE)
 ```
 
@@ -395,6 +411,7 @@ Xpaths:
 | EZ |  |  | `/Return/ReturnData/IRS990EZ/TotalRevenueCurrentYear` |
 
 ``` r
+
 dd("F9-P07-T02-CONTRACTORS", fields = c("label", "data_type_simple"))
 ```
 

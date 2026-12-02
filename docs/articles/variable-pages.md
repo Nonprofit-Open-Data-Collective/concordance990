@@ -25,6 +25,7 @@ looks up the dictionary (see
 Add `report = TRUE` to open the variable’s page in your browser:
 
 ``` r
+
 dd("F9_01_REV_TOT_CY", report = TRUE)
 ```
 
@@ -32,6 +33,7 @@ For a table, `report = TRUE` opens the table’s section of its form
 index, which lists every variable of the table and links to each page:
 
 ``` r
+
 dd("F9-P01-T00-SUMMARY", report = TRUE)
 ```
 
@@ -39,6 +41,7 @@ dd("F9-P01-T00-SUMMARY", report = TRUE)
 returns the address without opening it:
 
 ``` r
+
 variable_page_url("F9_01_REV_TOT_CY")
 #> [1] "https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_01_REV_TOT_CY.html"
 variable_page_url(table = "F9-P01-T00-SUMMARY")
@@ -158,6 +161,7 @@ The evidence is large (several GB) and is not part of the package.
 concordance and writes the pages:
 
 ``` r
+
 source("data-raw/render-variable-pages.R")  # about 2 minutes
 ```
 

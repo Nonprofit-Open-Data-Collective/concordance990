@@ -52,7 +52,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ✓ pass | No sudden change in the median between adjacent years | largest change 2.0x (IRS990ScheduleG/FundraisingEventInformationGrp/FoodAndBeverageEvent2Amt, 990EZ, TY2020) |
+| ✓ pass | No sudden change in the median between adjacent years | largest change 2.3x (IRS990ScheduleG/FundraisingEventInformationGrp/FoodAndBeverageEvent2Amt, 990EZ, TY2024) |
 | ✓ pass | Pooled xpaths are on the same scale (same return type) | largest ratio of medians between xpaths: 1.1x |
 | ⓘ info | Sign convention | 0.0% of values are negative (fine for net amounts) |
 

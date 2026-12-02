@@ -25,7 +25,7 @@ Payment declined reason code
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -33,7 +33,7 @@ Payment declined reason code
 
 xpaths observed / mapped
 
-74
+76
 
 filings with a value
 
@@ -61,7 +61,7 @@ No flags.
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `AdditionalFilerInformation/TrustedCustomerGrp/PaymentDeclinedReasonCd` | PC | 2020–2020 | 74 | 0.0122% |  |
+| x1 | `AdditionalFilerInformation/TrustedCustomerGrp/PaymentDeclinedReasonCd` | PC | 2020–2020 | 76 | 0.0122% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -69,13 +69,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 |  |  |  |  |  |  |  |  |  |  |  | 74 |  |  |  |  |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |
-| 990-EZ |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |
-| 990-PF |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 |  |  |  |  |  |  |  |  |  |  |  | 76 |  |  |  |  |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
+| 990-EZ |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
+| 990-PF |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -86,8 +87,8 @@ the exact count.
 
 | Value | Filings | Share |
 |-------|---------|-------|
-| `2`   | 68      | 91.9% |
-| `1`   | 6       | 8.1%  |
+| `2`   | 70      | 92.1% |
+| `1`   | 6       | 7.9%  |
 
 ## Example filings
 
@@ -95,7 +96,7 @@ the exact count.
 |----|----|----|----|----|----|
 | 2020 | 990EZ | x1 | Ministerio Pentecostal El Gran Yo Soy I… | 2 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202101809349200750_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_IRS_TRUST_PAY_DECLINED_CD, report type *code*. Source:

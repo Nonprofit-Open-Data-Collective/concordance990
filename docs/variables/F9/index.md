@@ -13,21 +13,21 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | Variable | Label | Type | Filings | Attention |
 |----|----|----|----|----|
 | [`F9_00_ALL_AFFIL_INCL_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ALL_AFFIL_INCL_X.md) | All subordinates included \[x\] | checkbox | 318k | 1 open flag |
-| [`F9_00_BUILD_TIME_STAMP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_BUILD_TIME_STAMP.md) | Build time stamp | date | 7.1M |  |
-| [`F9_00_DISASTER_RELIEF`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_DISASTER_RELIEF.md) | Disaster relief text | text | 6.1k | 2 open flags |
+| [`F9_00_BUILD_TIME_STAMP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_BUILD_TIME_STAMP.md) | Build time stamp | date | 7.2M |  |
+| [`F9_00_DISASTER_RELIEF`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_DISASTER_RELIEF.md) | Disaster relief text | text | 6.4k | 3 open flags |
 | [`F9_00_EXEMPT_STAT_4947A1_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_EXEMPT_STAT_4947A1_X.md) | 4947(a)(1) organization \[x\] | checkbox | 3.4k | ⚠ fail 1 open flag |
 | [`F9_00_EXEMPT_STAT_501C3_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_EXEMPT_STAT_501C3_X.md) | 501(c)(3) organization \[x\] | checkbox | 4.5M |  |
 | [`F9_00_EXEMPT_STAT_501C_TYPE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_EXEMPT_STAT_501C_TYPE.md) | 501(c) subsection of the organization | text | 0 |  |
 | [`F9_00_EXEMPT_STAT_501C_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_EXEMPT_STAT_501C_X.md) | 501(c) organization \[x\] | checkbox | 1.5M | 2 open flags |
 | [`F9_00_EXEMPT_STAT_527_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_EXEMPT_STAT_527_X.md) | 527 organization \[x\] | checkbox | 0 |  |
-| [`F9_00_FORM_8822B_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_FORM_8822B_X.md) | Form 8822-B (change of address) attached | checkbox | 8.7k |  |
+| [`F9_00_FORM_8822B_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_FORM_8822B_X.md) | Form 8822-B (change of address) attached | checkbox | 9.0k |  |
 | [`F9_00_GROUP_EXEMPT_NUM`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_GROUP_EXEMPT_NUM.md) | Group exemption number | number | 261k |  |
 | [`F9_00_GRO_RCPT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_GRO_RCPT.md) | Gross receipts | amount | 5.9M |  |
 | [`F9_00_GRO_RCPT_LT50K_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_GRO_RCPT_LT50K_X.md) | Gross receipts less than \$25K/\$50K \[x\] | checkbox | 41k |  |
-| [`F9_00_IRS_RESP_PARTY_INFO_CURR_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_RESP_PARTY_INFO_CURR_X.md) | IRS responsible party information current | checkbox | 1.7M |  |
-| [`F9_00_IRS_SEC_ACTIVE_PREP_TIME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_ACTIVE_PREP_TIME.md) | Total active preparation and submission time | text | 236 | ▲ warn |
+| [`F9_00_IRS_RESP_PARTY_INFO_CURR_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_RESP_PARTY_INFO_CURR_X.md) | IRS responsible party information current | checkbox | 1.8M |  |
+| [`F9_00_IRS_SEC_ACTIVE_PREP_TIME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_ACTIVE_PREP_TIME.md) | Total active preparation and submission time | text | 256 | ▲ warn |
 | [`F9_00_IRS_SEC_AUTH_REVIEW_CD`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_AUTH_REVIEW_CD.md) | Authentication review code | code | 5 |  |
-| [`F9_00_IRS_SEC_AUTH_REVIEW_TXT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_AUTH_REVIEW_TXT.md) | Authentication review text | text | 61 |  |
+| [`F9_00_IRS_SEC_AUTH_REVIEW_TXT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_AUTH_REVIEW_TXT.md) | Authentication review text | text | 67 |  |
 | [`F9_00_IRS_SEC_DEVICE_ID`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_DEVICE_ID.md) | Device id at submission creation | text | 1.4M | 3 open flags |
 | [`F9_00_IRS_SEC_FILING_DEVICE_ID`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_FILING_DEVICE_ID.md) | Device id at submission filing | text | 1.4M | 3 open flags |
 | [`F9_00_IRS_SEC_FILING_LIC_TYPE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_FILING_LIC_TYPE.md) | Filing license type code | code | 1.3M | 3 open flags |
@@ -35,38 +35,38 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`F9_00_IRS_SEC_IP_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_IP_DATE.md) | Filer IP date | date | 1.2M | 3 open flags |
 | [`F9_00_IRS_SEC_IP_TIME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_IP_TIME.md) | Filer IP time | text | 1.2M | 3 open flags |
 | [`F9_00_IRS_SEC_IP_TIME_ZONE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_IP_TIME_ZONE.md) | Filer IP time zone | code | 1.0M | 3 open flags |
-| [`F9_00_IRS_SEC_PREP_SUBMIT_TIME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_PREP_SUBMIT_TIME.md) | Total preparation and submission time | text | 246 | ▲ warn |
+| [`F9_00_IRS_SEC_PREP_SUBMIT_TIME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_PREP_SUBMIT_TIME.md) | Total preparation and submission time | text | 267 | ▲ warn |
 | [`F9_00_IRS_SEC_SUBMISSION_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_SUBMISSION_DATE.md) | Federal original submission date | date | 235k | 3 open flags |
 | [`F9_00_IRS_SEC_SUBMISSION_ID`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_SUBMISSION_ID.md) | Federal original submission id | text | 241k | 3 open flags |
-| [`F9_00_IRS_SEC_VENDOR_CTRL_NUM`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_VENDOR_CTRL_NUM.md) | Vendor control number | text | 123 | ▲ warn |
-| [`F9_00_IRS_TRUST_AUTENTICATED_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_AUTENTICATED_X.md) | Authentication assurance level | text | 1.5M | 1 open flag |
+| [`F9_00_IRS_SEC_VENDOR_CTRL_NUM`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_SEC_VENDOR_CTRL_NUM.md) | Vendor control number | text | 131 | ▲ warn |
+| [`F9_00_IRS_TRUST_AUTENTICATED_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_AUTENTICATED_X.md) | Authentication assurance level | text | 1.5M | 2 open flags |
 | [`F9_00_IRS_TRUST_CELL_CHANGE_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_CELL_CHANGE_X.md) | Profile cell phone number changed | checkbox | 28 |  |
-| [`F9_00_IRS_TRUST_CUSTOMER_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_CUSTOMER_X.md) | Trusted customer code | text | 1.5M | ▲ warn 1 open flag |
-| [`F9_00_IRS_TRUST_FED_ASSURANCE_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_FED_ASSURANCE_X.md) | Federated assurance level | text | 448k | 1 open flag |
-| [`F9_00_IRS_TRUST_IDENTITY_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_IDENTITY_X.md) | Identity assurance level | text | 1.3M | 1 open flag |
-| [`F9_00_IRS_TRUST_OOB_VERIFIED_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_OOB_VERIFIED_X.md) | Out-of-band security verification code | text | 314k | ▲ warn |
-| [`F9_00_IRS_TRUST_PAY_DECLINED_CD`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_PAY_DECLINED_CD.md) | Payment declined reason code | code | 74 |  |
+| [`F9_00_IRS_TRUST_CUSTOMER_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_CUSTOMER_X.md) | Trusted customer code | text | 1.5M | ▲ warn 2 open flags |
+| [`F9_00_IRS_TRUST_FED_ASSURANCE_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_FED_ASSURANCE_X.md) | Federated assurance level | text | 459k | 2 open flags |
+| [`F9_00_IRS_TRUST_IDENTITY_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_IDENTITY_X.md) | Identity assurance level | text | 1.4M | 2 open flags |
+| [`F9_00_IRS_TRUST_OOB_VERIFIED_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_OOB_VERIFIED_X.md) | Out-of-band security verification code | text | 316k | ▲ warn |
+| [`F9_00_IRS_TRUST_PAY_DECLINED_CD`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_PAY_DECLINED_CD.md) | Payment declined reason code | code | 76 |  |
 | [`F9_00_IRS_TRUST_PROFILE_CHANGE_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_PROFILE_CHANGE_X.md) | Profile email address changed | checkbox | 3.1k |  |
 | [`F9_00_IRS_TRUST_PW_CHANGE_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_PW_CHANGE_X.md) | Profile password changed | checkbox | 21k | 1 open flag |
 | [`F9_00_IRS_TRUST_RQR_OOB_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_RQR_OOB_X.md) | Last submission required out-of-band verification | text | 126k | ▲ warn |
 | [`F9_00_IRS_TRUST_USRNAME_CHANGE_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_IRS_TRUST_USRNAME_CHANGE_X.md) | Profile user name changed | checkbox | 252 |  |
 | [`F9_00_LEGAL_DMCL_CNTR`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_LEGAL_DMCL_CNTR.md) | Country of legal domicile | code | 2.9k |  |
 | [`F9_00_LEGAL_DMCL_STATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_LEGAL_DMCL_STATE.md) | State of legal domicile | code | 3.6M |  |
-| [`F9_00_NAME_ORG_CTRL`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_NAME_ORG_CTRL.md) | Organization name | identifier | 7.1M |  |
-| [`F9_00_ORG_ADDR_CITY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_CITY.md) | Organization city | text | 7.1M |  |
-| [`F9_00_ORG_ADDR_CNTR`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_CNTR.md) | Organization country | code | 5.8k | 1 open flag |
-| [`F9_00_ORG_ADDR_IN_CARE_OF`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_IN_CARE_OF.md) | In care of | text | 410k | 3 open flags |
-| [`F9_00_ORG_ADDR_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_L1.md) | Organization street address line 1 | text | 7.1M |  |
+| [`F9_00_NAME_ORG_CTRL`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_NAME_ORG_CTRL.md) | Organization name | identifier | 7.2M |  |
+| [`F9_00_ORG_ADDR_CITY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_CITY.md) | Organization city | text | 7.2M |  |
+| [`F9_00_ORG_ADDR_CNTR`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_CNTR.md) | Organization country | code | 5.9k | 1 open flag |
+| [`F9_00_ORG_ADDR_IN_CARE_OF`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_IN_CARE_OF.md) | In care of | text | 422k | 3 open flags |
+| [`F9_00_ORG_ADDR_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_L1.md) | Organization street address line 1 | text | 7.2M |  |
 | [`F9_00_ORG_ADDR_L2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_L2.md) | Organization street address line 2 | text | 79k | 1 open flag |
-| [`F9_00_ORG_ADDR_STATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_STATE.md) | Organization state | code | 7.1M | ▲ warn |
-| [`F9_00_ORG_ADDR_ZIP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_ZIP.md) | Organization zip | identifier | 7.1M | ▲ warn |
-| [`F9_00_ORG_EIN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_EIN.md) | EIN | identifier | 7.1M |  |
+| [`F9_00_ORG_ADDR_STATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_STATE.md) | Organization state | code | 7.2M | ▲ warn |
+| [`F9_00_ORG_ADDR_ZIP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_ADDR_ZIP.md) | Organization zip | identifier | 7.2M | ▲ warn |
+| [`F9_00_ORG_EIN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_EIN.md) | EIN | identifier | 7.2M |  |
 | [`F9_00_ORG_NAME_CHANGE_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_NAME_CHANGE_X.md) | Name change \[x\] | checkbox | 20k |  |
 | [`F9_00_ORG_NAME_DBA_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_NAME_DBA_L1.md) | Doing business as 1 | text | 266k |  |
 | [`F9_00_ORG_NAME_DBA_L2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_NAME_DBA_L2.md) | Doing business as 2 | text | 2.9k |  |
-| [`F9_00_ORG_NAME_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_NAME_L1.md) | Organization name line 1 | text | 7.1M |  |
-| [`F9_00_ORG_NAME_L2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_NAME_L2.md) | Organization name line 2 | text | 1.3M |  |
-| [`F9_00_ORG_PHONE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_PHONE.md) | Organization phone | identifier | 6.3M | ▲ warn |
+| [`F9_00_ORG_NAME_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_NAME_L1.md) | Organization name line 1 | text | 7.2M |  |
+| [`F9_00_ORG_NAME_L2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_NAME_L2.md) | Organization name line 2 | text | 1.4M |  |
+| [`F9_00_ORG_PHONE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_PHONE.md) | Organization phone | identifier | 6.4M | ▲ warn |
 | [`F9_00_ORG_WEBSITE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_ORG_WEBSITE.md) | Website | text | 5.2M |  |
 | [`F9_00_PRIN_OFF_ADDR_CITY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_PRIN_OFF_ADDR_CITY.md) | Principal officer city | text | 3.3M |  |
 | [`F9_00_PRIN_OFF_ADDR_CNTR`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_PRIN_OFF_ADDR_CNTR.md) | Principal officer country | code | 7.0k |  |
@@ -84,12 +84,12 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`F9_00_RETURN_FINAL_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_RETURN_FINAL_X.md) | Final return \[x\] | checkbox | 45k |  |
 | [`F9_00_RETURN_GROUP_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_RETURN_GROUP_X.md) | Group return for subordinates \[x\] | checkbox | 3.8M |  |
 | [`F9_00_RETURN_INITIAL_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_RETURN_INITIAL_X.md) | Initial return \[x\] | checkbox | 142k |  |
-| [`F9_00_RETURN_TIME_STAMP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_RETURN_TIME_STAMP.md) | Return time stamp | date | 7.1M |  |
-| [`F9_00_RETURN_TYPE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_RETURN_TYPE.md) | Return type | code | 7.1M | ▲ warn |
+| [`F9_00_RETURN_TIME_STAMP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_RETURN_TIME_STAMP.md) | Return time stamp | date | 7.2M |  |
+| [`F9_00_RETURN_TYPE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_RETURN_TYPE.md) | Return type | code | 7.2M | ▲ warn |
 | [`F9_00_SPECIAL_COND_DESC`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_SPECIAL_COND_DESC.md) | Special condition description | text | 5.9k | 1 open flag |
-| [`F9_00_TAX_PERIOD_BEGIN_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TAX_PERIOD_BEGIN_DATE.md) | Tax period begin date | date | 7.1M |  |
-| [`F9_00_TAX_PERIOD_END_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TAX_PERIOD_END_DATE.md) | Tax period end date | date | 7.1M |  |
-| [`F9_00_TAX_YEAR`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TAX_YEAR.md) | Tax year | date | 7.1M |  |
+| [`F9_00_TAX_PERIOD_BEGIN_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TAX_PERIOD_BEGIN_DATE.md) | Tax period begin date | date | 7.2M |  |
+| [`F9_00_TAX_PERIOD_END_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TAX_PERIOD_END_DATE.md) | Tax period end date | date | 7.2M |  |
+| [`F9_00_TAX_YEAR`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TAX_YEAR.md) | Tax year | date | 7.2M |  |
 | [`F9_00_TYPE_ORG_ASSOC_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TYPE_ORG_ASSOC_X.md) | Association \[x\] | checkbox | 337k |  |
 | [`F9_00_TYPE_ORG_CORP_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TYPE_ORG_CORP_X.md) | Corporation \[x\] | checkbox | 4.9M |  |
 | [`F9_00_TYPE_ORG_OTH_DESC`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_00_TYPE_ORG_OTH_DESC.md) | Other form of organization description | text | 132k |  |
@@ -154,30 +154,30 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 
 | Variable | Label | Type | Filings | Attention |
 |----|----|----|----|----|
-| [`F9_02_DISC_PREP_THIRD_PARTY_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_DISC_PREP_THIRD_PARTY_X.md) | IRS may discuss return with preparer \[x\] | checkbox | 5.9M |  |
-| [`F9_02_PREP_FIRM_ADDR_CITY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_CITY.md) | Preparer firm city | text | 6.5M |  |
+| [`F9_02_DISC_PREP_THIRD_PARTY_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_DISC_PREP_THIRD_PARTY_X.md) | IRS may discuss return with preparer \[x\] | checkbox | 6.0M |  |
+| [`F9_02_PREP_FIRM_ADDR_CITY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_CITY.md) | Preparer firm city | text | 6.6M |  |
 | [`F9_02_PREP_FIRM_ADDR_CNTR`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_CNTR.md) | Preparer firm country | code | 2.6k |  |
-| [`F9_02_PREP_FIRM_ADDR_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_L1.md) | Preparer firm street address line 1 | text | 6.5M |  |
-| [`F9_02_PREP_FIRM_ADDR_L2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_L2.md) | Preparer firm street address line 2 | text | 41k | 1 open flag |
-| [`F9_02_PREP_FIRM_ADDR_STATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_STATE.md) | Preparer firm state | code | 6.5M |  |
-| [`F9_02_PREP_FIRM_ADDR_ZIP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_ZIP.md) | Preparer firm zip | identifier | 6.5M | ▲ warn |
-| [`F9_02_PREP_FIRM_EIN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_EIN.md) | Preparer firm EIN | identifier | 4.9M | 3 open flags |
-| [`F9_02_PREP_FIRM_NAME_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_NAME_L1.md) | Preparer firm name line 1 | text | 6.5M |  |
+| [`F9_02_PREP_FIRM_ADDR_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_L1.md) | Preparer firm street address line 1 | text | 6.6M |  |
+| [`F9_02_PREP_FIRM_ADDR_L2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_L2.md) | Preparer firm street address line 2 | text | 42k | 1 open flag |
+| [`F9_02_PREP_FIRM_ADDR_STATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_STATE.md) | Preparer firm state | code | 6.6M |  |
+| [`F9_02_PREP_FIRM_ADDR_ZIP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_ADDR_ZIP.md) | Preparer firm zip | identifier | 6.6M | ▲ warn |
+| [`F9_02_PREP_FIRM_EIN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_EIN.md) | Preparer firm EIN | identifier | 5.0M | 3 open flags |
+| [`F9_02_PREP_FIRM_NAME_L1`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_NAME_L1.md) | Preparer firm name line 1 | text | 6.6M |  |
 | [`F9_02_PREP_FIRM_NAME_L2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_FIRM_NAME_L2.md) | Preparer firm name line 2 | text | 534 |  |
-| [`F9_02_PREP_PERS_NAME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_NAME.md) | Preparer name | text | 6.5M |  |
-| [`F9_02_PREP_PERS_PHONE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_PHONE.md) | Preparer phone | identifier | 6.5M |  |
-| [`F9_02_PREP_PERS_PTIN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_PTIN.md) | Preparer PTIN | identifier | 5.7M | 3 open flags |
+| [`F9_02_PREP_PERS_NAME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_NAME.md) | Preparer name | text | 6.6M |  |
+| [`F9_02_PREP_PERS_PHONE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_PHONE.md) | Preparer phone | identifier | 6.6M |  |
+| [`F9_02_PREP_PERS_PTIN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_PTIN.md) | Preparer PTIN | identifier | 5.9M | 3 open flags |
 | [`F9_02_PREP_PERS_SELF_EMPL_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_SELF_EMPL_X.md) | Preparer is self-employed \[x\] | checkbox | 1.1M |  |
-| [`F9_02_PREP_PERS_SIGNTR_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_SIGNTR_DATE.md) | Preparer signature date | date | 4.1M |  |
-| [`F9_02_PREP_PERS_SSN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_SSN.md) |  | identifier | 1.9k | ⚠ fail |
+| [`F9_02_PREP_PERS_SIGNTR_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_SIGNTR_DATE.md) | Preparer signature date | date | 4.2M |  |
+| [`F9_02_PREP_PERS_SSN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_PERS_SSN.md) |  | identifier | 2.0k | ⚠ fail |
 | [`F9_02_PREP_SELF_EMPL_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_PREP_SELF_EMPL_X.md) | Preparer is self-employed \[x\] | checkbox | 140k |  |
-| [`F9_02_SIGNING_OFF_NAME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_NAME.md) | Signing officer name | text | 7.1M |  |
-| [`F9_02_SIGNING_OFF_NAME_FIRST`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_NAME_FIRST.md) | Signing officer name | text | 1.9M | 1 open flag |
-| [`F9_02_SIGNING_OFF_NAME_LAST`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_NAME_LAST.md) | Signing officer name | text | 1.9M | 1 open flag |
-| [`F9_02_SIGNING_OFF_PHONE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_PHONE.md) | Signing officer phone | identifier | 5.5M | ▲ warn |
-| [`F9_02_SIGNING_OFF_SIGNTR_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_SIGNTR_DATE.md) | Signing officer signature date | date | 7.1M |  |
-| [`F9_02_SIGNING_OFF_SSN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_SSN.md) | Signing officer SSN | identifier | 1.7M | ⚠ fail ▲ warn 1 open flag |
-| [`F9_02_SIGNING_OFF_TITLE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_TITLE.md) | Signing officer title | text | 7.1M |  |
+| [`F9_02_SIGNING_OFF_NAME`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_NAME.md) | Signing officer name | text | 7.2M |  |
+| [`F9_02_SIGNING_OFF_NAME_FIRST`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_NAME_FIRST.md) | Signing officer name | text | 2.0M | 2 open flags |
+| [`F9_02_SIGNING_OFF_NAME_LAST`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_NAME_LAST.md) | Signing officer name | text | 1.9M | 2 open flags |
+| [`F9_02_SIGNING_OFF_PHONE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_PHONE.md) | Signing officer phone | identifier | 5.6M | ▲ warn |
+| [`F9_02_SIGNING_OFF_SIGNTR_DATE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_SIGNTR_DATE.md) | Signing officer signature date | date | 7.2M |  |
+| [`F9_02_SIGNING_OFF_SSN`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_SSN.md) | Signing officer SSN | identifier | 1.8M | ⚠ fail ▲ warn 2 open flags |
+| [`F9_02_SIGNING_OFF_TITLE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_02_SIGNING_OFF_TITLE.md) | Signing officer title | text | 7.2M |  |
 
 ## `F9-P03-T00-MISSION`
 
@@ -205,7 +205,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`F9_03_PROG_EXP_OTH_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_03_PROG_EXP_OTH_TOT.md) | Program accomplishment expenses | amount | 578k |  |
 | [`F9_03_PROG_EXP_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_03_PROG_EXP_TOT.md) | Total program service expenses | amount | 5.0M |  |
 | [`F9_03_PROG_GRANT_OTH_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_03_PROG_GRANT_OTH_TOT.md) | Program accomplishment grants and allocations to others | amount | 254k | ▲ warn |
-| [`F9_03_PROG_REV_OTH_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_03_PROG_REV_OTH_TOT.md) | Program service accomplishment revenue | amount | 330k |  |
+| [`F9_03_PROG_REV_OTH_TOT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_03_PROG_REV_OTH_TOT.md) | Program service accomplishment revenue | amount | 330k | ▲ warn |
 
 ## `F9-P03-T02-PROGRAMS-EZ`
 
@@ -477,7 +477,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | Variable | Label | Type | Filings | Attention |
 |----|----|----|----|----|
 | [`F9_08_INFO_SCHED_O_X`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_08_INFO_SCHED_O_X.md) | Schedule O contains response to Part 8 \[x\] | checkbox | 31k |  |
-| [`F9_08_REV_CONTR_FED_CAMP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_08_REV_CONTR_FED_CAMP.md) | Federated campaigns | amount | 298k |  |
+| [`F9_08_REV_CONTR_FED_CAMP`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_08_REV_CONTR_FED_CAMP.md) | Federated campaigns | amount | 298k | ▲ warn |
 | [`F9_08_REV_CONTR_FUNDR_EVNT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_08_REV_CONTR_FUNDR_EVNT.md) | Fundraising events | amount | 698k |  |
 | [`F9_08_REV_CONTR_GOVT_GRANT`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_08_REV_CONTR_GOVT_GRANT.md) | Government grants (contributions) | amount | 1.2M |  |
 | [`F9_08_REV_CONTR_MEMBSHIP_DUE`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_08_REV_CONTR_MEMBSHIP_DUE.md) | Membership dues | amount | 1.7M |  |
@@ -748,7 +748,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 | [`F9_10_ASSET_LOAN_DSQ_PERS_EOY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_LOAN_DSQ_PERS_EOY.md) | Loans and other receivables from disqualified persons - end of year | amount | 771k |  |
 | [`F9_10_ASSET_LOAN_OFF_BOY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_LOAN_OFF_BOY.md) | Loans and other receivables from officers, directors, trustees, key employees, creators or founders, substantial contributors, or 35% controlled entities or family members - beginning of year | amount | 260k | ▲ warn |
 | [`F9_10_ASSET_LOAN_OFF_EOY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_LOAN_OFF_EOY.md) | Loans and other receivables from officers, directors, trustees, key employees, creators or founders, substantial contributors, or 35% controlled entities or family members - end of year | amount | 797k | ▲ warn |
-| [`F9_10_ASSET_NOTE_LOAN_NET_BOY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_NOTE_LOAN_NET_BOY.md) | Net notes and loans receivable - beginning of year | amount | 452k | ⚠ fail |
+| [`F9_10_ASSET_NOTE_LOAN_NET_BOY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_NOTE_LOAN_NET_BOY.md) | Net notes and loans receivable - beginning of year | amount | 452k | ⚠ fail ▲ warn |
 | [`F9_10_ASSET_NOTE_LOAN_NET_EOY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_NOTE_LOAN_NET_EOY.md) | Net notes and loans receivable - end of year | amount | 963k | ▲ warn |
 | [`F9_10_ASSET_OTH_BOY`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_OTH_BOY.md) | Other assets, beginning of year | amount | 1.6M |  |
 | [`F9_10_ASSET_OTH_BOY_V2`](https://nonprofit-open-data-collective.github.io/concordance990/variables/F9/F9_10_ASSET_OTH_BOY_V2.md) | Other assets, beginning of year | amount | 1.1M | ▲ warn |

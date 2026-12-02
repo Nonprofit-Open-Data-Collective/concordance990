@@ -27,7 +27,7 @@ print(x, n = 50L, description = FALSE, width = getOption("width"), ...)
 
 - form:
 
-  `NULL` to search both databases, or `"F990"` / `"F990PF"`.
+  `NULL` to search every database, or `"F990"`, `"F990PF"` or `"F990T"`.
 
 - fields:
 
