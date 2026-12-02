@@ -39,7 +39,8 @@ report_type <- function(xp) {
   if (identical(dts, "checkbox")) return("checkbox")
   if (identical(dts, "date") || any(xsd %in% c("DateType", "TimestampType", "YearType"))) return("date")
   if (any(xsd %in% id_xsd_types) ||
-      grepl("(^|_)(EIN|SSN|PTIN|PHONE|ZIP|CUSIP)(_|$)", var) && !grepl("_X$", var)) return("identifier")
+      grepl("(^|_)(EIN|SSN|PTIN|PHONE|ZIP|CUSIP)(_|$)", var) && !grepl("_X$", var) &&
+      !grepl("_(REASON|RSN)_", var)) return("identifier")   # e.g. a missing-EIN reason code
   if (identical(dts, "numeric")) {
     # Amounts are the default; counts, ratios, percents and hours are numbers
     count <- any(grepl("^(Count|Count2|IntegerNN|Ratio|LargeRatio|DecimalNN|xsd:decimal)", xsd)) &&

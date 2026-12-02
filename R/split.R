@@ -26,6 +26,21 @@ v1_xpath_columns <- c("location_code_xsd", "location_code", "form", "form_type",
                       "form_line_number", "data_type_xsd", "required", "versions", "latest_version",
                       "duplicated", "current_version", "production_rule", "validated")
 
+# Databases parsed separately from the 990 / 990-EZ returns, by the `form`
+# values of their xpaths. build_concordance(form = <database>) keeps these
+# xpaths (plus the shared return header); form = "F990" keeps every other xpath.
+separate_databases <- list(
+  F990PF = "F990PF",
+  F990T  = c("F990T", "F990T-SCHED-A", "F990T-ATTACH"))
+
+#' Databases of the concordance
+#'
+#' `"F990"` (990 and 990-EZ returns with their schedules), `"F990PF"` and
+#' `"F990T"` (990-T returns with their Schedule A and the forms filed with
+#' them). Each is built and published as its own set of tables.
+#' @export
+databases <- c("F990", "F990PF", "F990T")
+
 form_titles <- c(
   "F990"    = "Form 990 / 990-EZ: Return of Organization Exempt From Income Tax",
   "SCHED-A" = "Schedule A: Public Charity Status and Public Support",

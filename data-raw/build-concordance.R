@@ -30,6 +30,8 @@ if (!file.exists("concordance.xlsx") || unname(tools::md5sum("concordance.csv"))
 # header and Schedule B, with the form-specific mappings of xpath_forms.csv
 pf <- build_concordance(format = "v1", form = "F990PF")
 write_concordance(pf, "concordance-990pf.csv")
+# 990-T returns too: the 990-T, its Schedule A, the forms filed with it, and the shared header
+write_concordance(build_concordance(format = "v1", form = "F990T"), "concordance-990t.csv")
 cw <- v1_crosswalk(cc)
 write_cc_csv(cw, "inst/extdata/changelog/v1_to_v2_crosswalk.csv")
 

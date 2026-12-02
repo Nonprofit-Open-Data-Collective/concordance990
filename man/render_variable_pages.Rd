@@ -6,7 +6,7 @@
 \usage{
 render_variable_pages(
   variables = NULL,
-  evidence = c(F990 = "evidence", F990PF = "evidence/pf"),
+  evidence = c(F990 = "evidence", F990PF = "evidence/pf", F990T = "evidence/990t"),
   flags = NULL,
   out_dir = file.path("docs", "variables"),
   index = TRUE

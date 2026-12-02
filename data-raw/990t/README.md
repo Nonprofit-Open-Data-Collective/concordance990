@@ -59,6 +59,9 @@ and is not yet part of the component tables in `inst/extdata/src/`.
   was redesigned for 2023, and no local schema covers the new layout. Those
   fields, and other xpaths missing from the 2020-2022 schemas (1,799 in all),
   are labelled from their element names and typed from the values filed.
-- **Not yet merged.** Merging into `inst/extdata/src/` (as fix 11 did for the
-  990-PF) needs `build_concordance(form = "F990T")`. That function currently
-  drops only the 990-PF rows for any other form.
+- **Merged as fix 30.** `data-raw/fixes/30-990t-merge.R` adds the crosswalk to
+  `inst/extdata/src/` as a third database: `concordance(form = "F990T")`,
+  `data_dictionary("F990T")`, `concordance-990t.csv`, the
+  [990-T dictionary](../../vignettes/articles/data-dictionary-990t.Rmd) and a
+  validation page per variable. To change a mapping now, write a new fix
+  script; re-running this draft does not update the component tables.

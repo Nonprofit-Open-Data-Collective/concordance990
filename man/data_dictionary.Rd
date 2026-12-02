@@ -4,10 +4,10 @@
 \alias{data_dictionary}
 \title{Data dictionary: one row per variable}
 \usage{
-data_dictionary(form = c("F990", "F990PF"))
+data_dictionary(form = c("F990", "F990PF", "F990T"))
 }
 \arguments{
-\item{form}{\code{"F990"} (990 and 990-EZ with their schedules) or \code{"F990PF"}.}
+\item{form}{\code{"F990"} (990 and 990-EZ with their schedules), \code{"F990PF"} or \code{"F990T"} (990-T with its Schedule A and the forms filed with it).}
 }
 \value{
 A data.table ordered as the form: by table, then location code.
