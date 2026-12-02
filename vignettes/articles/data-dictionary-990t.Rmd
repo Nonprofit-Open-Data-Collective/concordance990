@@ -1,0 +1,92 @@
+---
+title: "Data dictionary: Form 990-T"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+source("_dictionary.R")
+```
+
+This dictionary documents every variable of the **990-T research database**.
+The Form 990-T is the return an exempt organization files to report unrelated
+business income. The database holds:
+
+- the Form 990-T itself;
+- its Schedule A, one per unrelated trade or business;
+- the business tax forms filed with it;
+- the return header shared with the 990.
+
+It is generated from the concordance with `data_dictionary("F990T")`, the
+variables of `concordance(form = "F990T")`. The Form 990 and 990-EZ and the
+Form 990-PF have their own dictionaries ([990](data-dictionary-990.html),
+[990-PF](data-dictionary-990pf.html)).
+
+<a class='btn btn-outline-primary btn-sm' href='../print/data-dictionary-990t.pdf'>Printable version (PDF)</a> &nbsp;one table on landscape letter pages, for printing or offline reading.
+
+## Reading the dictionary
+
+**Validation pages.** Click a variable name to open its [validation page](../variables/index.html). It shows:
+
+- the xpaths pooled into the variable and the years each was used;
+- coverage and fill rate by tax year;
+- value checks and flags;
+- example filings with links to the XML.
+
+From R, `dd("<name>", report = TRUE)` opens the same page.
+
+**Names** follow `PP_NN_NAME`. `PP` is the form and `NN` is the part:
+
+* `T9_` for the **Form 990-T**: the heading (items A-J) is part `00`, and
+  Parts I-V are `01`-`05`.
+* `TA_` for **Schedule A**, *Unrelated Business Taxable Income From an
+  Unrelated Trade or Business*, Parts I-XI. An organization files one
+  Schedule A for each unrelated trade or business it runs.
+* `TX_` for the **forms filed with the 990-T** when they apply, such as
+  depreciation (Form 4562), capital gains (Forms 8949 and 1120 or 1041
+  Schedule D), the general business credit (Form 3800), fuel credits
+  (Form 4136) and the alternative minimum tax. Each form has its own part
+  number, ordered by how many filings carry it.
+* `F9_00_` for the **return header**, shared with the 990 and 990-EZ: the
+  same variables in all three databases.
+
+The 990-T names are generated from the IRS element names: the element name in
+upper case, with the parent group's initials where two fields would share a
+name. They are a first version and may be shortened or regrouped.
+
+**Tables.** The tables are of three kinds:
+
+- **One row per filing:** *ONE* tables (`T00`).
+- **One row per Schedule A copy:** every *MANY* table of Schedule A (`TA-...-T01`).
+- **One row per repeated item:** an officer, a rental property, an asset
+  depreciated, a credit claimed.
+
+A table nested inside Schedule A, or inside a form filed more than once, has a
+`PARENT_ID` column in the published tables. It is the row's Schedule A copy
+(or parent row), and it joins to that table's `TABLE_ID`.
+
+**Type** is `numeric`, `text`, `checkbox` or `date`. Labels are the IRS
+schema descriptions.
+
+**Evidence.** The mapping was built from the 990-T filings TY2020-2025
+(116,872 returns) and the IRS 990-T schemas 2020v1.0-2022v7.0. Xpaths of later
+schema versions that no local schema declares, chiefly the 2023 redesign of
+Form 3800, are labelled from their element names and typed from the values
+filed.
+
+**% Reporting** is the percent of 990-T returns that carry the variable in its
+latest year up to TY2024, the newest complete tax year. `<0.1%` is under one
+filer in a thousand; blank means the variable is only filed in TY2025.
+
+## Contents
+
+```{r summary}
+dictionary_summary("F990T")
+```
+
+```{r css, results = "asis"}
+cat(dictionary_css())
+```
+
+```{r sections, results = "asis"}
+cat(dictionary_sections("F990T"))
+```

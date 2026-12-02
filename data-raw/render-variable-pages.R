@@ -1,7 +1,7 @@
 # Render the light validation pages (one per variable) into docs/variables,
 # published with the pkgdown site at .../concordance990/variables/.
 #
-# Needs the filing evidence (evidence/ and evidence/pf/, built from the ef2
+# Needs the filing evidence (evidence/, evidence/pf/ and evidence/990t/, built from the ef2
 # DuckDB files by build_evidence(); not committed). Flags are recomputed
 # here for the current concordance, so pages never show flags of an older
 # mapping. Run from the repository root after rebuilding the concordance:
@@ -13,8 +13,10 @@ suppressMessages(devtools::load_all(quiet = TRUE))
 library(data.table)
 
 read_cc <- function(f) fread(f, colClasses = "character", na.strings = c("", "NA"))
-flags <- rbind(flag_xpaths(read_cc("concordance.csv"), "evidence"),
-               flag_xpaths(read_cc("concordance-990pf.csv"), "evidence/pf"), fill = TRUE)
+cc990 <- read_cc("concordance.csv")
+flags <- rbind(flag_xpaths(cc990[!form %in% c("F990T", "F990T-SCHED-A", "F990T-ATTACH")], "evidence"),
+               flag_xpaths(read_cc("concordance-990pf.csv"), "evidence/pf"),
+               flag_xpaths(read_cc("concordance-990t.csv"), "evidence/990t"), fill = TRUE)
 message(sprintf("%d flags", nrow(flags)))
 
 out_dir <- file.path("docs", "variables")

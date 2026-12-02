@@ -25,13 +25,25 @@ test_that("dd() reports xpaths only when asked", {
   expect_true("/Return/ReturnData/IRS990/CYTotalRevenueAmt" %in% xp$xpath)
 })
 
-test_that("dd() searches both databases unless a form is given", {
+test_that("dd() searches every database unless a form is given", {
   expect_identical(dd("PF-P01-T00-REVENUE-EXPENSE")$rdb_table[1], "PF-P01-T00-REVENUE-EXPENSE")
   expect_error(dd("PF-P01-T00-REVENUE-EXPENSE", form = "F990"), "No table or variable")
-  # a header variable shared by both databases has one row
+  expect_identical(dd("T9-P01-T00-UBTI")$rdb_table[1], "T9-P01-T00-UBTI")
+  expect_error(dd("T9-P01-T00-UBTI", form = "F990PF"), "No table or variable")
+  # a header variable shared by the databases has one row
   ein <- dd("F9_00_ORG_EIN")
   expect_identical(nrow(ein), 1L)
-  expect_identical(ein$database, "F990;F990PF")
+  expect_identical(ein$database, "F990;F990PF;F990T")
+})
+
+test_that("the 990-T is a separate database", {
+  t <- concordance(form = "F990T")
+  expect_true(all(t$form %in% c("F990", "F990T", "F990T-SCHED-A", "F990T-ATTACH")))
+  expect_true(all(grepl("^/Return/ReturnHeader/", t[form == "F990", xpath])))
+  expect_false(any(concordance(form = "F990")$form %in% c("F990T", "F990T-SCHED-A", "F990T-ATTACH")))
+  expect_false(any(concordance(form = "F990PF")$form %in% c("F990T", "F990T-SCHED-A", "F990T-ATTACH")))
+  dd_t <- data_dictionary("F990T")
+  expect_setequal(unique(dd_t$form_id), c("F990", "F990T", "F990T-SCHED-A", "F990T-ATTACH"))
 })
 
 test_that("dd() shows the family of pooled variables", {

@@ -27,12 +27,14 @@ read_src <- function(src_dir = src_path()) {
 #' @param src_dir Directory of component tables, or a list of component
 #'   tables as returned by [read_src()].
 #' @param format `"v1"` or `"v2"`.
-#' @param form `NULL` (every xpath, each with its primary mapping) or a form
-#'   whose returns are parsed separately, e.g. `"F990PF"`: the xpaths of
-#'   that form plus the shared return header and Schedule B, with the
-#'   form-specific mappings in `xpath_forms.csv` applied (an attachment such
-#'   as CompensationExplanation maps to a 990 variable in 990 returns and to
-#'   a PF variable in 990-PF returns).
+#' @param form `NULL` (every xpath, each with its primary mapping), `"F990"`
+#'   (990 and 990-EZ returns with their schedules), or a database parsed
+#'   separately: `"F990PF"` (the 990-PF xpaths, the shared return header and
+#'   Schedule B) or `"F990T"` (the 990-T, its Schedule A and the forms filed
+#'   with it, and the shared return header). For a separate database the
+#'   form-specific mappings in `xpath_forms.csv` are applied (an attachment
+#'   such as CompensationExplanation maps to a 990 variable in 990 returns and
+#'   to a PF variable in 990-PF returns).
 #' @return A data.table.
 #' @export
 build_concordance <- function(src_dir = src_path(), format = c("v1", "v2"), form = NULL) {
@@ -41,9 +43,13 @@ build_concordance <- function(src_dir = src_path(), format = c("v1", "v2"), form
   s$xpaths[, v1_order := as.integer(v1_order)]
   if (!is.null(form)) {
     fm <- if (is.null(s$xpath_forms)) s$xpaths[0, .(xpath, variable_name)] else s$xpath_forms[form_id == form, .(xpath, variable_name)]
-    keep <- s$xpaths$form == form | grepl("^/Return/ReturnHeader/", s$xpaths$xpath) |
-      s$xpaths$form == "SCHED-B" | s$xpaths$xpath %in% fm$xpath
-    if (form != "F990PF") keep <- s$xpaths$form != "F990PF"
+    own <- separate_databases[[form]]
+    keep <- if (is.null(own)) {
+      !s$xpaths$form %in% unlist(separate_databases)              # the 990 / 990-EZ database
+    } else {
+      s$xpaths$form %in% own | grepl("^/Return/ReturnHeader/", s$xpaths$xpath) |
+        (form == "F990PF" & s$xpaths$form == "SCHED-B") | s$xpaths$xpath %in% fm$xpath
+    }
     s$xpaths <- s$xpaths[keep]
     s$xpaths[fm, on = "xpath", variable_name := i.variable_name]
     # xpath-level overrides describe the primary mapping

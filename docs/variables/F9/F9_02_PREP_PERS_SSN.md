@@ -21,7 +21,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 
 - Scope: PC – 990 only
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: F9
 
@@ -29,7 +29,7 @@ pages](https://nonprofit-open-data-collective.github.io/concordance990/variables
 
 xpaths observed / mapped
 
-1.9k
+2.0k
 
 filings with a value
 
@@ -57,7 +57,7 @@ No flags.
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `PreparerPersonGrp/SSN` | F9 | 2013–2024 | 1,944 | 0.0415% |  |
+| x1 | `PreparerPersonGrp/SSN` | F9 | 2013–2024 | 1,959 | 0.0415% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -65,13 +65,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 |  |  |  |  | 72 | 69 | 81 | 84 | 128 | 124 | 123 | 208 | 239 | 281 | 298 | 237 |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
-| 990-EZ |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
-| 990-PF |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 |  |  |  |  | 72 | 69 | 81 | 84 | 128 | 124 | 123 | 212 | 242 | 285 | 300 | 239 |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-EZ |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-PF |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 |  |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -82,7 +83,7 @@ the exact count.
 
 | Format        | Filings | Share |
 |---------------|---------|-------|
-| `AAA-AA-AAAA` | 1,931   | 99.3% |
+| `AAA-AA-AAAA` | 1,946   | 99.3% |
 | `999999999`   | 13      | 0.7%  |
 
 Format of the values: `9` a digit, `A` a letter.
@@ -93,7 +94,7 @@ Format of the values: `9` a digit, `A` a letter.
 |----|----|----|----|----|----|
 | 2024 | 990 | x1 | GEIGER DEVELOPMENT TREATMENT TRUST 0030… | XXX-XX-XXXX | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202541259349303019_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_02_PREP_PERS_SSN, report type *identifier*. Source:

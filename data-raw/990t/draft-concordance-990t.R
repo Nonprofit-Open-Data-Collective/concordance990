@@ -217,28 +217,53 @@ d[, location_code := sprintf("%s-PART-%02d%s", loc_form, part, fifelse(line_pad 
 d[, location_code_xsd := trimws(sprintf("[%s] %s", elem, line_number))]
 d[, form_part := sprintf("PART-%02d", part)]
 d[, form_line_number := fifelse(line_pad == "", "", paste("Line", tolower(line_pad)))]
-simple <- function(type, p_num, p_bool, p_date) {
+# data_type_simple: from the XSD type; for xpaths no local schema declares,
+# from the IRS element-name suffix (Amt, Ind, Dt, EIN, Cd, Txt ...), and only
+# then from the values filed. Values alone mislead: amounts that are mostly 0
+# or 1 look like checkboxes, and EINs look like numbers.
+simple <- function(type, leaf, p_num, p_bool, p_date) {
   t <- tolower(type)
-  out <- fcase(grepl("amount|integer|decimal|count|number|ratio|percent|rate|quantity", t) & !grepl("phone|ein|ssn|zip|id", t), "numeric",
-               grepl("checkbox|boolean", t), "checkbox",
+  id_like <- "phone|ein|ssn|zip|country|state|idtype|name|txt|text"
+  out <- fcase(grepl("checkbox|boolean", t), "checkbox",
                grepl("date|timestamp|year", t), "date",
+               grepl("amount|integer|decimal|count|number|ratio|percent|rate|quantity", t) & !grepl(id_like, t), "numeric",
                t != "", "text", default = NA_character_)
-  # no schema type: decide from the values filed
-  out[is.na(out)] <- fcase(p_bool[is.na(out)] >= 0.99, "checkbox", p_date[is.na(out)] >= 0.99, "date",
-                           p_num[is.na(out)] >= 0.99, "numeric", default = "text")
+  na <- is.na(out)
+  out[na] <- fcase(grepl("(EIN|SSN|PhoneNum|RegistrationNum|ZIPCd|Cd|Code|Txt|Desc|Nm|Name)$", leaf[na]), "text",
+                   grepl("Ind$", leaf[na]), "checkbox",
+                   grepl("(Dt|Date)$", leaf[na]), "date",
+                   grepl("(Amt|Amount|Cnt|Count|Pct|Rt|Qty|Num|Hrs)$", leaf[na]), "numeric",
+                   default = NA_character_)
+  na <- is.na(out)
+  out[na] <- fcase(p_bool[na] >= 0.99, "checkbox", p_date[na] >= 0.99, "date",
+                   p_num[na] >= 0.99, "numeric", default = "text")
   out
 }
-d[, data_type_simple := simple(data_type_xsd, p_num, p_bool, p_date)]
+d[, data_type_simple := simple(data_type_xsd, basename(xpath), p_num, p_bool, p_date)]
 vers <- function(s) { v <- sort(unique(unlist(strsplit(s, ";")))); v }
 d[, earliest_version := vapply(schema_versions, function(s) substr(vers(s)[1], 1, 4), "")]
 d[, latest_version := vapply(schema_versions, function(s) substr(tail(vers(s), 1), 1, 4), "")]
-d[, current_version := grepl(as.character(n_years), years)]
+# current and % reporting are measured in the newest complete tax year (a year
+# still being filed, under 85% of the year before, is skipped): an xpath is
+# current when it is filed in that year or later, and pct_filers_reporting is
+# the share of 990-T returns that carry it in its own latest year up to then
+st <- fread("evidence/990t/xpath_stats.csv")[node_type == "terminal"]
+fl <- fread("evidence/990t/filings.csv")
+ref_year <- { p <- partial_year(fl); if (is.na(p)) max(fl$tax_year) else p - 1L }
+den <- fl[, .(den = sum(n_filings)), by = tax_year]
+by_year <- st[, .(n = sum(n_filings)), by = .(xpath, tax_year)]
+last <- by_year[tax_year <= ref_year][order(-tax_year)][, .SD[1], by = xpath]
+last[den, on = "tax_year", pct := 100 * n / i.den]
+d[last, on = "xpath", pct_filings := i.pct]
+d[!xpath %in% last$xpath, pct_filings := NA_real_]          # filed only after the reference year
+d[, current_version := xpath %in% by_year[tax_year >= ref_year, xpath]]
+message(sprintf("reference year TY%d: %d of %d xpaths current", ref_year, sum(d$current_version), nrow(d)))
 
 cw <- d[, .(xpath, variable_name, rdb_relationship, rdb_table, label, description = desc_out,
             location_code_xsd, location_code_family = location_code, location_code,
             form = "F990T", form_type, form_part, form_line_number, variable_scope = "T",
             data_type_xsd, data_type_simple, required = "", schema_versions, earliest_version, latest_version,
-            current_version = toupper(as.character(current_version)), pct_filers_reporting = as.character(round(pct_filings, 2)),
+            current_version = toupper(as.character(current_version)), pct_filers_reporting = format_percent(pct_filings),
             production_rule = "", validated = "")]
 hdr_out <- copy(hdr)[, (names(hdr)) := lapply(.SD, as.character)]
 out <- rbind(hdr_out, cw, fill = TRUE)[, concordance_columns, with = FALSE]

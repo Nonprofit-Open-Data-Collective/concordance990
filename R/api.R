@@ -22,9 +22,10 @@ cached <- function(key, expr) {
 #'   `multi_value`) or `"v1"` (the v1 layout, [concordance_columns]).
 #' @param form `NULL` for every xpath with its primary mapping, or the
 #'   database being built: `"F990"` (990 and 990-EZ returns with their
-#'   schedules) or `"F990PF"` (990-PF returns: PF xpaths, the shared header,
-#'   Schedule B and the form-specific mappings of `xpath_forms.csv`). See
-#'   [build_concordance()].
+#'   schedules), `"F990PF"` (990-PF returns: PF xpaths, the shared header,
+#'   Schedule B and the form-specific mappings of `xpath_forms.csv`) or
+#'   `"F990T"` (990-T returns: the 990-T, its Schedule A, the forms filed with
+#'   it and the shared header). See [build_concordance()].
 #' @return A data.table.
 #' @examples
 #' cc <- concordance()
@@ -75,13 +76,13 @@ xpath_map <- function(form = NULL) {
 #' A blank on a form that does not carry the variable is structural, whatever
 #' its `blank_meaning`; `variable_scope` and `form_types` tell which forms do.
 #'
-#' @param form `"F990"` (990 and 990-EZ with their schedules) or `"F990PF"`.
+#' @param form `"F990"` (990 and 990-EZ with their schedules), `"F990PF"` or `"F990T"` (990-T with its Schedule A and the forms filed with it).
 #' @return A data.table ordered as the form: by table, then location code.
 #' @examples
 #' dd <- data_dictionary("F990")
 #' dd[rdb_table == "F9-P01-T00-SUMMARY", .(variable_name, label, data_type_simple)]
 #' @export
-data_dictionary <- function(form = c("F990", "F990PF")) {
+data_dictionary <- function(form = c("F990", "F990PF", "F990T")) {
   form <- match.arg(form)
   cc <- concordance("v2", form = form)
   tb <- cc_tables()[, .(rdb_table = table_id, table_order = as.integer(sort_order))]

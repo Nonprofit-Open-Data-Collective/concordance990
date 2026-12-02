@@ -30,10 +30,10 @@
 #'   `<form>/index.html` listing the pages of each form by table.
 #' @return Invisibly, a data.table with one row per page.
 #' @export
-render_variable_pages <- function(variables = NULL, evidence = c(F990 = "evidence", F990PF = "evidence/pf"),
+render_variable_pages <- function(variables = NULL, evidence = c(F990 = "evidence", F990PF = "evidence/pf", F990T = "evidence/990t"),
                                   flags = NULL, out_dir = file.path("docs", "variables"), index = TRUE) {
   dict <- dd_index()
-  cc <- unique(data.table::rbindlist(lapply(c("F990", "F990PF"), function(f) concordance("v2", form = f))),
+  cc <- unique(data.table::rbindlist(lapply(names(evidence), function(f) concordance("v2", form = f))),
                by = c("xpath", "variable_name"))
   if (is.null(variables)) variables <- unique(dict$variable_name)
   bad <- setdiff(variables, dict$variable_name)
@@ -163,7 +163,9 @@ variable_page <- function(v, d, xp, ev, flags, skip) {
   x[is.na(n), n := 0]
   data.table::setorder(x, y0, -n, na.last = TRUE)
   x[, id := paste0("x", seq_len(.N))]
-  years <- sort(unique(ev$filings$tax_year))
+  # the years of the variable's own database (the 990-T starts in 2020)
+  rts <- if (nrow(st)) unique(st$return_type) else character()
+  years <- sort(unique(ev$filings[if (length(rts)) return_type %in% rts else TRUE, tax_year]))
 
   parts <- c(
     pg_head(v, d1$label),
@@ -207,7 +209,8 @@ pg_gtag <- paste0(
 
 pg_dictionary <- function(d, xp) {
   d1 <- d[1]
-  dict_page <- if (grepl("^PF", d1$rdb_table)) "data-dictionary-990pf.html" else "data-dictionary-990.html"
+  dict_page <- if (grepl("^PF", d1$rdb_table)) "data-dictionary-990pf.html" else
+    if (grepl("^(T9|TA|TX)-", d1$rdb_table)) "data-dictionary-990t.html" else "data-dictionary-990.html"
   tbl <- paste(sprintf("<a href=\"../../articles/%s#%s\"><code>%s</code></a> (%s)", dict_page, tolower(d$rdb_table),
                        pg_esc(d$rdb_table), tolower(d$rdb_relationship)), collapse = "<br>")
   scope <- d1$variable_scope
@@ -297,7 +300,7 @@ pg_coverage <- function(x, st, filings, years) {
   # counts are not summed: the largest xpath is a lower bound on the fill rate
   fr <- st[, .(n = sum(n_filings)), by = .(tax_year, return_type, xpath)][, .(n = max(n)), by = .(tax_year, return_type)]
   fr <- merge(fr, den, by = c("tax_year", "return_type"))
-  rt_lab <- c("990" = "990", "990EZ" = "990-EZ", "990PF" = "990-PF")
+  rt_lab <- c("990" = "990", "990EZ" = "990-EZ", "990PF" = "990-PF", "990T" = "990-T")
   fr_rows <- vapply(intersect(names(rt_lab), unique(fr$return_type)), function(rt) {
     b <- fr[return_type == rt]
     p <- pmin(1, b$n / b$den)[match(years, b$tax_year)]
@@ -314,7 +317,7 @@ pg_coverage <- function(x, st, filings, years) {
 pg_values <- function(rtype, st, vals, shp, x) {
   if (!nrow(st)) return("<p class=\"muted\">No values observed.</p>")
   id <- stats::setNames(x$id, x$xpath)
-  rt_lab <- c("990" = "990", "990EZ" = "990-EZ", "990PF" = "990-PF")
+  rt_lab <- c("990" = "990", "990EZ" = "990-EZ", "990PF" = "990-PF", "990T" = "990-T")
   rtl <- function(r) ifelse(r %in% names(rt_lab), rt_lab[r], r)
   top_values <- function(n = 8, what = "Value") {
     if (!nrow(vals)) return("")
@@ -392,7 +395,7 @@ write_variable_indexes <- function(res, out_dir) {
   }
   s <- res[, .(n = .N, fail = sum(n_fail > 0), warn = sum(n_warn > 0), flags = sum(n_flags_open > 0),
                unobserved = sum(n_filings == 0)), by = dir]
-  s <- s[order(match(dir, c("F9", "PF")), dir)]
+  s <- s[order(match(dir, c("F9", "PF", "T9", "TA", "TX")), dir)]
   rows <- lapply(seq_len(nrow(s)), function(i) with(s[i], c(
     sprintf("<a href=\"%s/index.html\">%s</a>", dir, pg_esc(page_form_title(dir))), pg_n(n),
     pg_n(fail), pg_n(warn), pg_n(flags), pg_n(unobserved))))
@@ -408,7 +411,8 @@ write_variable_indexes <- function(res, out_dir) {
 
 page_form_title <- function(d) {
   f <- cc_forms()
-  id <- ifelse(d == "F9", "F990", ifelse(d == "PF", "F990PF", paste0("SCHED-", substr(d, 2, 2))))
+  own <- c(F9 = "F990", PF = "F990PF", T9 = "F990T", TA = "F990T-SCHED-A", TX = "F990T-ATTACH")
+  id <- ifelse(d %in% names(own), own[d], paste0("SCHED-", substr(d, 2, 2)))
   t <- f$title[match(id, f$form_id)]
   ifelse(is.na(t), d, sub(":.*", "", t))
 }

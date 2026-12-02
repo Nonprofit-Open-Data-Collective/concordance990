@@ -25,7 +25,7 @@ Filing license type code
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -67,7 +67,7 @@ open flags
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `FilingSecurityInformation/FilingLicenseTypeCd` | PC | 2016–2020 | 1,318,488 | 0.0433% |  |
+| x1 | `FilingSecurityInformation/FilingLicenseTypeCd` | PC | 2016–2020 | 1,318,510 | 0.0433% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -75,13 +75,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 |  |  |  |  |  |  |  | 261k | 377k | 390k | 290k | 262 |  |  |  |  |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  |  |  |  |  |  |  | 61 | 83 | 82 | 55 | \<1 |  |  |  |  |
-| 990-EZ |  |  |  |  |  |  |  | 54 | 74 | 73 | 59 | \<1 |  |  |  |  |
-| 990-PF |  |  |  |  |  |  |  | 68 | 85 | 78 | 51 | \<1 |  |  |  |  |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 |  |  |  |  |  |  |  | 261k | 377k | 390k | 290k | 284 |  |  |  |  |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  |  |  |  |  |  |  | 61 | 83 | 82 | 55 | \<1 |  |  |  |  |  |
+| 990-EZ |  |  |  |  |  |  |  | 54 | 74 | 73 | 59 | \<1 |  |  |  |  |  |
+| 990-PF |  |  |  |  |  |  |  | 68 | 85 | 78 | 51 | \<1 |  |  |  |  |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -92,7 +93,7 @@ the exact count.
 
 | Value | Filings   | Share |
 |-------|-----------|-------|
-| `P`   | 1,315,828 | 99.8% |
+| `P`   | 1,315,850 | 99.8% |
 | `O`   | 2,621     | 0.2%  |
 | `S`   | 39        | 0.0%  |
 
@@ -102,7 +103,7 @@ the exact count.
 |----|----|----|----|----|----|
 | 2020 | 990 | x1 | SUNSET HILLS APARTMENTS | P | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202111479349300426_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_IRS_SEC_FILING_LIC_TYPE, report type *code*. Source:

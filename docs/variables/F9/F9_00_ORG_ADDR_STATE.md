@@ -25,7 +25,7 @@ Organization state
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: EZ, PC
 
@@ -33,11 +33,11 @@ Organization state
 
 xpaths observed / mapped
 
-7.1M
+7.2M
 
 filings with a value
 
-2009–2024
+2009–2025
 
 tax years observed
 
@@ -63,8 +63,8 @@ No flags.
 |----|----|----|----|----|----|----|
 | x1 | `Filer/USAddress/State` | PC | 2009–2013 | 1,200,681 | 99.9% |  |
 | x2 | `Filer/ForeignAddress/ProvinceOrState` | PC | 2009–2013 | 384 | 0.0375% |  |
-| x3 | `Filer/USAddress/StateAbbreviationCd` | PC | 2014–2024 | 5,925,913 | 99.9% |  |
-| x4 | `Filer/ForeignAddress/ProvinceOrStateNm` | PC | 2014–2024 | 3,385 | 0.076% |  |
+| x3 | `Filer/USAddress/StateAbbreviationCd` | PC | 2014–2025 | 6,042,642 | 99.9% |  |
+| x4 | `Filer/ForeignAddress/ProvinceOrStateNm` | PC | 2014–2025 | 3,465 | 0.076% |  |
 | x5 | `IRS990EZ/USAddress/State` | EZ | not observed | 0 |  |  |
 | x6 | `IRS990EZ/USAddress/StateAbbreviationCd` | EZ | not observed | 0 |  |  |
 
@@ -74,16 +74,17 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 | 51k | 211k | 276k | 313k | 349k |  |  |  |  |  |  |  |  |  |  |  |
-| x2 | 20 | 57 | 82 | 94 | 131 |  |  |  |  |  |  |  |  |  |  |  |
-| x3 |  |  |  |  |  | 388k | 417k | 437k | 469k | 496k | 524k | 605k | 658k | 677k | 685k | 570k |
-| x4 |  |  |  |  |  | 142 | 150 | 176 | 200 | 210 | 244 | 386 | 428 | 504 | 511 | 434 |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
-| 990-EZ | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
-| 990-PF | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 | 51k | 211k | 276k | 313k | 349k |  |  |  |  |  |  |  |  |  |  |  |  |
+| x2 | 20 | 57 | 82 | 94 | 131 |  |  |  |  |  |  |  |  |  |  |  |  |
+| x3 |  |  |  |  |  | 388k | 417k | 437k | 469k | 496k | 524k | 627k | 682k | 700k | 708k | 591k | 4.0k |
+| x4 |  |  |  |  |  | 142 | 150 | 176 | 200 | 210 | 244 | 398 | 443 | 521 | 528 | 452 | 1 |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-EZ | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-PF | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | 100 | 100 | 100 | 100 | 100 | 100 |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -94,18 +95,18 @@ the exact count.
 
 | Value | Filings | Share |
 |-------|---------|-------|
-| `CA`  | 783,871 | 20.8% |
+| `CA`  | 795,106 | 20.7% |
 
 ## Example filings
 
 | Tax year | Return | Xpath | Organization | Value |  |
 |----|----|----|----|----|----|
-| 2024 | 990 | x4 | Under the Same Sun Foundation (USA) | BC | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202503529349301610_public.xml) |
-| 2024 | 990EZ | x3 | SAINT CLAIR HOUSE INC | OH | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202521329349201597_public.xml) |
+| 2025 | 990T | x4 | St Joseph's Healthcare Foundation Hamil… | ON | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202632249339300403_public.xml) |
+| 2025 | 990T | x3 | THE HAROLD BANKS JUNIOR GOLF FOUNDATION | AR | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202621009339300212_public.xml) |
 | 2013 | 990 | x2 | Fundacion Accion Social El Shaddai Inc | PR | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201402889349301105_public.xml) |
 | 2013 | 990EZ | x1 | The Coterie Theater Corporation | NY | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201441359349204509_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_ORG_ADDR_STATE, report type *code*. Source:

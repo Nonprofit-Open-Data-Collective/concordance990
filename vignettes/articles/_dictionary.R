@@ -5,13 +5,14 @@ library(data.table)
 n_fmt <- function(x) format(x, big.mark = ",")
 esc <- function(x) htmltools::htmlEscape(ifelse(is.na(x), "", x))
 
-scope_names <- c(HD = "header", PC = "990", EZ = "990-EZ", PZ = "990 + 990-EZ", PF = "990-PF", SG = "990 + 990-EZ")
+scope_names <- c(HD = "header", PC = "990", EZ = "990-EZ", PZ = "990 + 990-EZ", PF = "990-PF", SG = "990 + 990-EZ", T = "990-T")
 filed_with <- c(F990 = "990 and 990-EZ", F990PF = "990-PF",
                 "SCHED-A" = "990, 990-EZ", "SCHED-B" = "990, 990-EZ, 990-PF", "SCHED-C" = "990, 990-EZ",
                 "SCHED-D" = "990", "SCHED-E" = "990, 990-EZ", "SCHED-F" = "990", "SCHED-G" = "990, 990-EZ",
                 "SCHED-H" = "990", "SCHED-I" = "990", "SCHED-J" = "990", "SCHED-K" = "990",
                 "SCHED-L" = "990, 990-EZ", "SCHED-M" = "990", "SCHED-N" = "990, 990-EZ", "SCHED-O" = "990, 990-EZ",
-                "SCHED-R" = "990")
+                "SCHED-R" = "990", F990T = "990-T", "F990T-SCHED-A" = "990-T, one per unrelated trade or business",
+                "F990T-ATTACH" = "990-T, when they apply")
 card_text <- c(ONE = "one row per filing", MANY = "one row per repeated item")
 
 # A variable name linked to its validation page (docs/variables/<FF>/<name>.html,
@@ -56,13 +57,13 @@ dictionary_sections <- function(form) {
   dd[, order := seq_len(.N)]
   rates <- variable_rates(form)
   out <- character()
-  if (form == "F990PF") { dd[form_id == "F990", form_title := "Return header (shared with the Form 990 and 990-EZ)"]; dd[form_id == "F990", form_order := 0L] }
+  if (form != "F990") { dd[form_id == "F990", form_title := "Return header (shared with the Form 990 and 990-EZ)"]; dd[form_id == "F990", form_order := 0L] }
   for (f in dd[order(form_order, order), unique(form_id)]) {
     df <- dd[form_id == f]
     out <- c(out, sprintf("\n## %s\n", df$form_title[1]),
              sprintf("*Filed with: %s. %s variables in %s tables.*\n", filed_with[[f]],
                      n_fmt(uniqueN(df$variable_name)), uniqueN(df$rdb_table)))
-    if (form == "F990PF" && f == "F990") out[length(out)] <- sprintf("*Filed with: all returns. %s variables.*
+    if (form != "F990" && f == "F990") out[length(out)] <- sprintf("*Filed with: all returns. %s variables.*
 ", n_fmt(uniqueN(df$variable_name)))
     for (p in unique(df$part_id)) {
       dp <- df[part_id == p]
@@ -97,10 +98,10 @@ dictionary_sections <- function(form) {
 dictionary_summary <- function(form) {
   dd <- data_dictionary(form)
   fm <- cc_forms()[, .(form_id, form_title = title, form_order = as.integer(sort_order))]
-  if (form == "F990PF") fm[form_id == "F990", `:=`(form_title = "Return header (shared)", form_order = 0L)]
+  if (form != "F990") fm[form_id == "F990", `:=`(form_title = "Return header (shared)", form_order = 0L)]
   x <- merge(dd[, .(variables = uniqueN(variable_name), tables = uniqueN(rdb_table), xpaths = sum(n_xpaths)), by = form_id],
              fm, by = "form_id")[order(form_order)]
-  x[, filed := unname(filed_with[form_id])]; if (form == "F990PF") x[form_id == "F990", filed := "all returns"]
+  x[, filed := unname(filed_with[form_id])]; if (form != "F990") x[form_id == "F990", filed := "all returns"]
   knitr::kable(x[, .(Form = form_title, `Filed with` = filed, Tables = tables,
                      Variables = n_fmt(variables), Xpaths = n_fmt(xpaths))])
 }

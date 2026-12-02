@@ -52,7 +52,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ✓ pass | No sudden change in the median between adjacent years | largest change 4.7x (IRS990/OthNotesLoansReceivableNetGrp/BOYAmt, 990, TY2016) |
+| ▲ warn | No sudden change in the median between adjacent years | largest change 14.0x (IRS990/OthNotesLoansReceivableNetGrp/BOYAmt, 990, TY2024) |
 | ⚠ fail | Pooled xpaths are on the same scale (same return type) | medians differ 14.7x (990: IRS990/OtherNotesLoansReceivableNet/BOY vs IRS990/OthNotesLoansReceivableNetGrp/BOYAmt) |
 | ⓘ info | Sign convention | 0.2% of values are negative (fine for net amounts) |
 

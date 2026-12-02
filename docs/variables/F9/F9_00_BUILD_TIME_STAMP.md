@@ -25,7 +25,7 @@ Build time stamp
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -33,11 +33,11 @@ Build time stamp
 
 xpaths observed / mapped
 
-7.1M
+7.2M
 
 filings with a value
 
-2009–2024
+2009–2025
 
 tax years observed
 
@@ -59,7 +59,7 @@ No flags.
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `BuildTS` | PC | 2009–2024 | 7,132,349 | 100% |  |
+| x1 | `BuildTS` | PC | 2009–2025 | 7,248,335 | 100% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -67,13 +67,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 | 51k | 212k | 276k | 313k | 349k | 388k | 417k | 437k | 469k | 496k | 524k | 605k | 659k | 678k | 686k | 571k |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
-| 990-EZ | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
-| 990-PF | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 | 51k | 212k | 276k | 313k | 349k | 388k | 417k | 437k | 469k | 496k | 524k | 628k | 682k | 701k | 709k | 591k | 3.3k |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-EZ | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-PF | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | 100 | 100 | 100 | 100 | 99 | 82 |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -84,7 +85,7 @@ the exact count.
 
 | Format                 | Filings   | Share  |
 |------------------------|-----------|--------|
-| `9999-99-99 99:99:99A` | 7,132,349 | 100.0% |
+| `9999-99-99 99:99:99A` | 7,248,335 | 100.0% |
 
 Format of the values: `9` a digit, `A` a letter.
 
@@ -92,9 +93,9 @@ Format of the values: `9` a digit, `A` a letter.
 
 | Tax year | Return | Xpath | Organization | Value |  |
 |----|----|----|----|----|----|
-| 2024 | 990 | x1 | OWL CREEK COUNTRY CLUB | 2025-03-06 01:10:19Z | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202513219349315726_public.xml) |
+| 2025 | 990T | x1 | THE HAROLD BANKS JUNIOR GOLF FOUNDATION | 2025-03-06 01:10:19Z | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202621009339300212_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_BUILD_TIME_STAMP, report type *date*. Source:

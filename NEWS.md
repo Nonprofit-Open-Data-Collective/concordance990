@@ -1,3 +1,27 @@
+# concordance990 (development version)
+
+## Form 990-T
+
+* The Form 990-T is a third database, built separately like the 990-PF
+  (fix 30). It holds the Form 990-T (`T9_`, 121 variables), its Schedule A,
+  which is filed once per unrelated trade or business (`TA_`, 141), and the
+  business tax forms filed with it (`TX_`, 2,601: depreciation, capital gains,
+  the general business credit, fuel credits and minimum tax), in 153 tables.
+  The mapping comes from the 990-T filings TY2020-2025 (116,872 returns) and
+  the IRS 990-T schemas. The variable names are generated from the IRS element
+  names and may still change (`data-raw/990t/`).
+* `concordance(form = "F990T")`, `data_dictionary("F990T")` and `dd()` cover
+  it. The new `databases` lists the three databases. `build_concordance()`
+  keeps the 990-T out of the 990 and 990-PF builds, and the build writes
+  `concordance-990t.csv`. `concordance.csv` (all forms) now includes the
+  990-T rows.
+* New article: the [Form 990-T data dictionary](articles/data-dictionary-990t.html).
+  Every 990-T variable has a validation page, built from local 990-T evidence
+  (`evidence/990t/`).
+* Variable pages show the coverage grid for the years of the variable's own
+  return types. `report_type()` no longer treats a missing-EIN reason code as
+  an EIN.
+
 # concordance990 2.0.3
 
 * Fix 29 types 26 numeric dollar-amount variables that no local IRS schema

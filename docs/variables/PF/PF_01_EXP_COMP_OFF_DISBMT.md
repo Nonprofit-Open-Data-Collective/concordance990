@@ -54,7 +54,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ✓ pass | No sudden change in the median between adjacent years | largest change 3.1x (IRS990PF/AnalysisOfRevenueAndExpenses/CompOfcrDirTrstDsbrsChrtblPrps, 990PF, TY2012) |
+| ▲ warn | No sudden change in the median between adjacent years | largest change 15.4x (IRS990PF/AnalysisOfRevenueAndExpenses/CompOfcrDirTrstDsbrsChrtblAmt, 990PF, TY2024) |
 | ▲ warn | Pooled xpaths are on the same scale (same return type) | medians differ 7.1x (990PF: IRS990PF/AnalysisOfRevenueAndExpenses/CompOfcrDirTrstDsbrsChrtblPrps vs IRS990PF/AnalysisOfRevenueAndExpenses/CompOfcrDirTrstDsbrsChrtblAmt) |
 | ⓘ info | Sign convention | 0.0% of values are negative (fine for net amounts) |
 

@@ -26,7 +26,7 @@ Vendor control number
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -34,7 +34,7 @@ Vendor control number
 
 xpaths observed / mapped
 
-123
+131
 
 filings with a value
 
@@ -52,7 +52,7 @@ open flags
 
 | Result | Value check | Detail |
 |----|----|----|
-| ▲ warn | Values are text, not numbers | 54% of values are numeric |
+| ▲ warn | Values are text, not numbers | 52% of values are numeric |
 | ✓ pass | No sign of truncation | longest values do not sit at a common field limit |
 
 No flags.
@@ -61,7 +61,7 @@ No flags.
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `FilingSecurityInformation/VendorControlNum` | PC | 2020–2020 | 123 | 0.0203% |  |
+| x1 | `FilingSecurityInformation/VendorControlNum` | PC | 2020–2020 | 131 | 0.0203% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -69,13 +69,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 |  |  |  |  |  |  |  |  |  |  |  | 123 |  |  |  |  |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |
-| 990-EZ |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |
-| 990-PF |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 |  |  |  |  |  |  |  |  |  |  |  | 131 |  |  |  |  |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
+| 990-EZ |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
+| 990-PF |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -89,12 +90,13 @@ the exact count.
 | 990    | 20      | 16             | 16      |
 | 990-EZ | 38      | 16             | 16      |
 | 990-PF | 65      | 16             | 16      |
+| 990-T  | 8       | 16             | 16      |
 
 ### Most common values
 
 | Value              | Filings | Share |
 |--------------------|---------|-------|
-| `9N2020BCBBBH0000` | 3       | 13.6% |
+| `9N2020BCBBBH0000` | 3       | 10.0% |
 
 ## Example filings
 
@@ -102,7 +104,7 @@ the exact count.
 |----|----|----|----|----|----|
 | 2020 | 990EZ | x1 | WOMEN UNITED RISE CORPORATION | 7136335000000000 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202141019349200069_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_IRS_SEC_VENDOR_CTRL_NUM, report type *text*. Source:

@@ -37,7 +37,7 @@ value_checks <- function(xp, st, vals, shapes, rtype = report_type(xp), skip_yea
         if (is.na(pn)) "info" else if (pn >= 0.99) "pass" else if (pn >= 0.95) "warn" else "fail",
         if (is.na(pn)) "no values" else sprintf("%s of values are numeric", pct(pn)))
 
-    by <- st[!is.na(q50) & return_type %in% c("990", "990EZ", "990PF"),
+    by <- st[!is.na(q50) & return_type %in% c("990", "990EZ", "990PF", "990T"),
              .(q50 = wmean(q50, n_filings), n = sum(n_filings)), by = .(tax_year, series, return_type)]
     data.table::setorder(by, series, return_type, tax_year)
     by[, prev := data.table::shift(q50), by = .(series, return_type)]

@@ -14,7 +14,7 @@ dd(x, form = NULL, fields = NULL, xpaths = FALSE, report = FALSE)
 variable names (\code{"F9_01_REV_TOT_CY"}). All the names in one call must be
 of one kind.}
 
-\item{form}{\code{NULL} to search both databases, or \code{"F990"} / \code{"F990PF"}.}
+\item{form}{\code{NULL} to search every database, or \code{"F990"}, \code{"F990PF"} or \code{"F990T"}.}
 
 \item{fields}{Columns to return. \code{NULL} gives the default set for the kind
 of lookup, \code{"all"} gives every column of the dictionary.}

@@ -25,7 +25,7 @@ Filer IP time
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -66,7 +66,7 @@ open flags
 
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
-| x1 | `FilingSecurityInformation/IPTm` | PC | 2016–2020 | 1,208,182 | 0.0321% |  |
+| x1 | `FilingSecurityInformation/IPTm` | PC | 2016–2020 | 1,208,204 | 0.0321% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -74,13 +74,14 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 |  |  |  |  |  |  |  | 235k | 347k | 358k | 268k | 194 |  |  |  |  |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 |  |  |  |  |  |  |  | 56 | 78 | 78 | 52 | \<1 |  |  |  |  |
-| 990-EZ |  |  |  |  |  |  |  | 51 | 71 | 70 | 56 | \<1 |  |  |  |  |
-| 990-PF |  |  |  |  |  |  |  | 49 | 66 | 57 | 39 | \<1 |  |  |  |  |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 |  |  |  |  |  |  |  | 235k | 347k | 358k | 268k | 216 |  |  |  |  |  |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 |  |  |  |  |  |  |  | 56 | 78 | 78 | 52 | \<1 |  |  |  |  |  |
+| 990-EZ |  |  |  |  |  |  |  | 51 | 71 | 70 | 56 | \<1 |  |  |  |  |  |
+| 990-PF |  |  |  |  |  |  |  | 49 | 66 | 57 | 39 | \<1 |  |  |  |  |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 |  |  |  |  |  |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -94,12 +95,13 @@ the exact count.
 | 990    | 699,522 | 8              | 8       |
 | 990-EZ | 355,327 | 8              | 8       |
 | 990-PF | 153,333 | 8              | 8       |
+| 990-T  | 22      | 8              | 8       |
 
 ### Most common values
 
 | Value      | Filings | Share |
 |------------|---------|-------|
-| `12:00:00` | 5,488   | 72.7% |
+| `12:00:00` | 5,488   | 72.6% |
 
 ## Example filings
 
@@ -107,7 +109,7 @@ the exact count.
 |----|----|----|----|----|----|
 | 2020 | 990EZ | x1 | Houaton Karachi Cricket Club | 10:24:27 | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202121469349200007_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_IRS_SEC_IP_TIME, report type *text*. Source:

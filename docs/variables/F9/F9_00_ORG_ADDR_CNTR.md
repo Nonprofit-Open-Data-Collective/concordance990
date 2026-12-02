@@ -25,7 +25,7 @@ Organization country
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: PC
 
@@ -33,11 +33,11 @@ Organization country
 
 xpaths observed / mapped
 
-5.8k
+5.9k
 
 filings with a value
 
-2009–2024
+2009–2025
 
 tax years observed
 
@@ -66,7 +66,7 @@ open flags
 |  | Xpath (under /Return/ReturnData or /Return/ReturnHeader) | Form | Years | Filings | % filers | Repeats in |
 |----|----|----|----|----|----|----|
 | x1 | `Filer/ForeignAddress/Country` | PC | 2009–2013 | 682 | 0.061% |  |
-| x2 | `Filer/ForeignAddress/CountryCd` | PC | 2014–2024 | 5,074 | 0.106% |  |
+| x2 | `Filer/ForeignAddress/CountryCd` | PC | 2014–2025 | 5,217 | 0.106% |  |
 
 **% filers**: percent of in-scope filers whose return has the xpath, in
 its latest year. **Repeats in**: share of filings where the element
@@ -74,14 +74,15 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 | 35 | 115 | 147 | 172 | 213 |  |  |  |  |  |  |  |  |  |  |  |
-| x2 |  |  |  |  |  | 225 | 236 | 270 | 294 | 309 | 375 | 638 | 679 | 716 | 727 | 605 |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
-| 990-EZ | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
-| 990-PF | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 | 35 | 115 | 147 | 172 | 213 |  |  |  |  |  |  |  |  |  |  |  |  |
+| x2 |  |  |  |  |  | 225 | 236 | 270 | 294 | 309 | 375 | 664 | 704 | 745 | 756 | 635 | 4 |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-EZ | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-PF | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | \<1 | \<1 | \<1 | \<1 | \<1 | \<1 |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -92,16 +93,16 @@ the exact count.
 
 | Value | Filings | Share |
 |-------|---------|-------|
-| `CA`  | 1,974   | 42.6% |
+| `CA`  | 2,026   | 42.4% |
 
 ## Example filings
 
 | Tax year | Return | Xpath | Organization | Value |  |
 |----|----|----|----|----|----|
-| 2024 | 990EZ | x2 | INTERNATIONAL XENOTRANSPLANTATION ASSOC… | CA | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202533169349203183_public.xml) |
+| 2025 | 990T | x2 | ESCUELA DE AGRICULTURA DE LA REGION | CS | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202632439339300413_public.xml) |
 | 2013 | 990 | x1 | Fundacion Accion Social El Shaddai Inc | RQ | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201402889349301105_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_ORG_ADDR_CNTR, report type *code*. Source:

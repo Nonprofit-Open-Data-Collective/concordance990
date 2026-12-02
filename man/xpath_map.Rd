@@ -9,9 +9,10 @@ xpath_map(form = NULL)
 \arguments{
 \item{form}{\code{NULL} for every xpath with its primary mapping, or the
 database being built: \code{"F990"} (990 and 990-EZ returns with their
-schedules) or \code{"F990PF"} (990-PF returns: PF xpaths, the shared header,
-Schedule B and the form-specific mappings of \code{xpath_forms.csv}). See
-\code{\link[=build_concordance]{build_concordance()}}.}
+schedules), \code{"F990PF"} (990-PF returns: PF xpaths, the shared header,
+Schedule B and the form-specific mappings of \code{xpath_forms.csv}) or
+\code{"F990T"} (990-T returns: the 990-T, its Schedule A, the forms filed with
+it and the shared header). See \code{\link[=build_concordance]{build_concordance()}}.}
 }
 \value{
 A data.table with \code{xpath}, \code{variable_name}, \code{rdb_table},

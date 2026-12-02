@@ -470,3 +470,211 @@ and [Form
   - `SR-P06-T01-UNRLTD-ORGS-TAXABLE-PARTNERSHIP`  MANY, 20 variables
 - **Part VII - Supplemental Information**
   - `SR-P07-T99-SUPPLEMENTAL-INFO`  MANY, 4 variables
+
+## Form 990-T: Exempt Organization Business Income Tax Return
+
+*Filed with: 990-T.*
+
+- **Heading (items A-J)**
+  - `T9-P00-T00-HEADER`  ONE, 0 variables
+  - `T9-P00-T01-HEADER-SPECIAL-CONDITION-DESC`  MANY, 0 variables
+- **Part I - Total Unrelated Business Taxable Income**
+  - `T9-P01-T00-UBTI`  ONE, 0 variables
+- **Part II - Tax Computation**
+  - `T9-P02-T00-TAX-COMPUTATION`  ONE, 0 variables
+- **Part III - Tax and Payments**
+  - `T9-P03-T00-TAX-PAYMENTS`  ONE, 0 variables
+- **Part IV - Statements Regarding Certain Activities and Other
+  Information**
+  - `T9-P04-T00-STATEMENTS`  ONE, 0 variables
+  - `T9-P04-T01-STATEMENTS-POST-2017-NOL-CARRYOVER`  MANY, 0 variables
+  - `T9-P04-T02-STATEMENTS-FOREIGN-COUNTRY-CD`  MANY, 0 variables
+- **Part V - Supplemental Information**
+  - `T9-P05-T01-SUPPLEMENTAL-INFO-ITMZD`  MANY, 0 variables
+
+## Form 990-T Schedule A: Unrelated Business Taxable Income From an Unrelated Trade or Business
+
+*Filed with: 990-T, one per unrelated trade or business.*
+
+- **Heading (items A-D)**
+  - `TA-P00-T01-HEADER`  MANY, 0 variables
+- **Part I - Unrelated Trade or Business Income**
+  - `TA-P01-T01-TRADE-BUSINESS-INCOME`  MANY, 0 variables
+- **Part II - Deductions Not Taken Elsewhere**
+  - `TA-P02-T01-DEDUCTIONS`  MANY, 0 variables
+- **Part III - Cost of Goods Sold**
+  - `TA-P03-T01-COST-GOODS-SOLD`  MANY, 0 variables
+- **Part IV - Rent Income (From Real Property and Personal Property
+  Leased With Real Property)**
+  - `TA-P04-T01-RENT-INCOME`  MANY, 0 variables
+  - `TA-P04-T02-RENT-INCOME-PROPERTY`  MANY, 0 variables
+- **Part V - Unrelated Debt-Financed Income**
+  - `TA-P05-T01-DEBT-FINANCED-INCOME`  MANY, 0 variables
+  - `TA-P05-T02-DEBT-FINANCED-INCOME-UNRELATED-PROP`  MANY, 0 variables
+- **Part VI - Interest, Annuities, Royalties, and Rents From Controlled
+  Organizations**
+  - `TA-P06-T01-CONTROLLED-ORG-INCOME`  MANY, 0 variables
+  - `TA-P06-T02-CONTROLLED-ORG-INCOME-INT-ANNTS-RYLTS-RENT`  MANY, 0
+    variables
+- **Part VII - Investment Income of a Section 501(c)(7), (9), or (17)
+  Organization**
+  - `TA-P07-T01-INVEST-INCOME-501C7-9-17`  MANY, 0 variables
+  - `TA-P07-T02-INVEST-INCOME-501C7-9-17-INVESTMENT-INCM-SECT`  MANY, 0
+    variables
+- **Part VIII - Exploited Exempt Activity Income, Other Than Advertising
+  Income**
+  - `TA-P08-T01-EXPLOITED-ACTIVITY-INCOME`  MANY, 0 variables
+- **Part IX - Advertising Income**
+  - `TA-P09-T01-ADVERTISING-INCOME`  MANY, 0 variables
+  - `TA-P09-T02-ADVERTISING-INCOME-INCM-PERIODICAL`  MANY, 0 variables
+- **Part X - Compensation of Officers, Directors, and Trustees**
+  - `TA-P10-T01-COMPENSATION-OFFICERS`  MANY, 0 variables
+  - `TA-P10-T02-COMPENSATION-OFFICERS-OFFICER-DIR-TRST-COMP`  MANY, 0
+    variables
+- **Part XI - Supplemental Information**
+  - `TA-P11-T01-SUPPLEMENTAL-INFO-ITMZD`  MANY, 0 variables
+
+## Forms Filed With the 990-T: Depreciation, Capital Gains, Credits and Minimum Tax
+
+*Filed with: 990-T, when they apply.*
+
+- **Form 4562 - Depreciation and Amortization**
+  - `TX-P01-T01-F4562`  MANY, 0 variables
+  - `TX-P01-T02-F4562-GDS-5-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T03-F4562-GDS-7-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T04-F4562-GDS-NON-RSDNTL-REAL`  MANY, 0 variables
+  - `TX-P01-T05-F4562-MORE-THAN-HALF-BUSINESS`  MANY, 0 variables
+  - `TX-P01-T06-F4562-GDS-15-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T07-F4562-ELECTED-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T08-F4562-GDS-NON-RSDNTL-REAL`  MANY, 0 variables
+  - `TX-P01-T09-F4562-GDS-RESIDENTIAL-RENTAL-PROPERTY`  MANY, 0
+    variables
+  - `TX-P01-T10-F4562-GDS-10-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T11-F4562-AMORTIZATION-INFO-TABLE`  MANY, 0 variables
+  - `TX-P01-T12-F4562-GDS-3-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T13-F4562-GDS-20-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T14-F4562-ADS-CLASS-LIFE-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T15-F4562-VEHICLE-USAGE`  MANY, 0 variables
+  - `TX-P01-T16-F4562-ADS-40-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T17-F4562-GDS-25-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T18-F4562-LESS-THAN-HALF-BUSINESS`  MANY, 0 variables
+  - `TX-P01-T19-F4562-ADS-12-YEAR-PROPERTY`  MANY, 0 variables
+  - `TX-P01-T20-F4562-ADS-30-YEAR-PROPERTY`  MANY, 0 variables
+- **Form 1120 Schedule D - Capital Gains and Losses (corporations)**
+  - `TX-P02-T00-F1120-SCHEDULE-D`  ONE, 0 variables
+- **Form 8949 - Sales and Other Dispositions of Capital Assets**
+  - `TX-P03-T01-F8949-LONG-TERM-CAPITAL-GAIN`  MANY, 0 variables
+  - `TX-P03-T02-F8949-CAPITAL-GAIN-AND-LOSS`  MANY, 0 variables
+  - `TX-P03-T03-F8949-SHORT-TERM-CAPITAL-GAIN`  MANY, 0 variables
+  - `TX-P03-T04-F8949-CAPITAL-GAIN-AND-LOSS`  MANY, 0 variables
+- **Form 1041 Schedule D - Capital Gains and Losses (trusts)**
+  - `TX-P04-T00-F1041-SCHEDULE-D`  ONE, 0 variables
+- **Form 3800 - General Business Credit**
+  - `TX-P05-T00-F3800`  ONE, 0 variables
+  - `TX-P05-T01-F3800-GENERAL-BUS-CR-FROM`  MANY, 0 variables
+  - `TX-P05-T02-F3800-GENERAL-BUS-CR-FROM`  MANY, 0 variables
+  - `TX-P05-T03-F3800-FRM-6765-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T04-F3800-FRM-3468-PART-VICY`  MANY, 0 variables
+  - `TX-P05-T05-F3800-TOT-CYGBC-OR-ESBC`  MANY, 0 variables
+  - `TX-P05-T06-F3800-GEN-BUS-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T07-F3800-FRM-8846-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T08-F3800-FRM-8936-PART-VCY`  MANY, 0 variables
+  - `TX-P05-T09-F3800-FRM-5884-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T10-F3800-FRM-3468-PART-VCY`  MANY, 0 variables
+  - `TX-P05-T11-F3800-FRM-8904-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T12-F3800-FRM-8586-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T13-F3800-FRM-8835-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T14-F3800-FRM-8844-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T15-F3800-FRM-8911-PART-ICY`  MANY, 0 variables
+  - `TX-P05-T16-F3800-FRM-8994-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T17-F3800-FRM-6765-ESBCY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T18-F3800-FRM-6478-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T19-F3800-FRM-8864-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T20-F3800-FRM-8932-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T21-F3800-FRM-3468-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T22-F3800-FRM-3468-PART-IIICY`  MANY, 0 variables
+  - `TX-P05-T23-F3800-FRM-3468-PART-IVCY`  MANY, 0 variables
+  - `TX-P05-T24-F3800-FRM-3468-PART-VIICY`  MANY, 0 variables
+  - `TX-P05-T25-F3800-FRM-7207-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T26-F3800-FRM-7210-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T27-F3800-FRM-7211-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T28-F3800-FRM-7213-PART-ICY`  MANY, 0 variables
+  - `TX-P05-T29-F3800-FRM-7213-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T30-F3800-FRM-7218-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T31-F3800-FRM-8820-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T32-F3800-FRM-8826-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T33-F3800-FRM-8830-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T34-F3800-FRM-8835-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T35-F3800-FRM-8864-SAFCY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T36-F3800-FRM-8874-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T37-F3800-FRM-8881-PART-ICY`  MANY, 0 variables
+  - `TX-P05-T38-F3800-FRM-8881-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T39-F3800-FRM-8881-PART-IIICY`  MANY, 0 variables
+  - `TX-P05-T40-F3800-FRM-8882-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T41-F3800-FRM-8896-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T42-F3800-FRM-8900-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T43-F3800-FRM-8906-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T44-F3800-FRM-8908-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T45-F3800-FRM-8933-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T46-F3800-FRM-8936-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T47-F3800-FRM-8941-CY-AGGRGT`  MANY, 0 variables
+  - `TX-P05-T48-F3800-GEN-BUS-OTH-SPCFD`  MANY, 0 variables
+  - `TX-P05-T49-F3800-GEN-BUS-OTHER-CR`  MANY, 0 variables
+  - `TX-P05-T50-F3800-FRM-6765-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T51-F3800-FRM-8846-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T52-F3800-CY-OTHER-SPCFD-CR`  MANY, 0 variables
+  - `TX-P05-T53-F3800-FRM-8910-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T54-F3800-FRM-6765-ESBCY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T55-F3800-FRM-8882-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T56-F3800-FRM-8586-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T57-F3800-FRM-8835-PART-IICY`  MANY, 0 variables
+  - `TX-P05-T58-F3800-FRM-8908-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T59-F3800-FRM-8844-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T60-F3800-FRM-5884-ACY-CFWD`  MANY, 0 variables
+  - `TX-P05-T61-F3800-FRM-5884-BCY-CFWD`  MANY, 0 variables
+  - `TX-P05-T62-F3800-FRM-5884-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T63-F3800-FRM-8846-CY-CFWD`  MANY, 0 variables
+  - `TX-P05-T64-F3800-FRM-8994-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T65-F3800-CY-CYOV-OTHER-BUS`  MANY, 0 variables
+  - `TX-P05-T66-F3800-CY-OTHER-SPCFD-CREDITS`  MANY, 0 variables
+  - `TX-P05-T67-F3800-FRM-8586-CY-CFWD`  MANY, 0 variables
+  - `TX-P05-T68-F3800-FRM-8830-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T69-F3800-CY-CFWD-ALLW-OTHER`  MANY, 0 variables
+  - `TX-P05-T70-F3800-FRM-8835-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T71-F3800-FRM-5884-CY-CFWD`  MANY, 0 variables
+  - `TX-P05-T72-F3800-FRM-8845-CY-CFWD`  MANY, 0 variables
+  - `TX-P05-T73-F3800-FRM-3468-PART-III`  MANY, 0 variables
+  - `TX-P05-T74-F3800-FRM-8904-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T75-F3800-FRM-3468-PART-VICY`  MANY, 0 variables
+  - `TX-P05-T76-F3800-FRM-6478-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T77-F3800-FRM-3468-VIICY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T78-F3800-FRM-8864-BDSL-CY`  MANY, 0 variables
+  - `TX-P05-T79-F3800-FRM-8941-CY-SPCFD`  MANY, 0 variables
+  - `TX-P05-T80-F3800-FRM-7210-CY-CYOV`  MANY, 0 variables
+  - `TX-P05-T81-F3800-FRM-8884-CY-CFWD`  MANY, 0 variables
+  - `TX-P05-T82-F3800-FRM-8910-CY-CFWD`  MANY, 0 variables
+  - `TX-P05-T83-F3800-FRM-8911-PART-IICY`  MANY, 0 variables
+- **Form 1041 Schedule I - Alternative Minimum Tax (trusts)**
+  - `TX-P06-T00-F1041-SCHEDULE-I`  ONE, 0 variables
+- **Form 4626 - Alternative Minimum Tax (corporations)**
+  - `TX-P07-T00-F4626`  ONE, 0 variables
+- **Form 4136 - Credit for Federal Tax Paid on Fuels**
+  - `TX-P08-T00-F4136`  ONE, 0 variables
+  - `TX-P08-T01-F4136-NONTAXABLE-USE-OF-UNDYED`  MANY, 0 variables
+  - `TX-P08-T02-F4136-OTHER-NONTAXABLE-USE-OF`  MANY, 0 variables
+  - `TX-P08-T03-F4136-AVIATION-NONTX-USE-GAS`  MANY, 0 variables
+  - `TX-P08-T04-F4136-NON-TX-KRSN-USED`  MANY, 0 variables
+  - `TX-P08-T05-F4136-NON-TX-KRSN-USED`  MANY, 0 variables
+  - `TX-P08-T06-F4136-NONTX-LIQUIFIED-PETROLEUM-GAS`  MANY, 0 variables
+  - `TX-P08-T07-F4136-NONTAXABLE-USE-OF-UNDYED`  MANY, 0 variables
+  - `TX-P08-T08-F4136-NONTX-COMPRESSED-NATURAL-GAS`  MANY, 0 variables
+  - `TX-P08-T09-F4136-NONTX-LIQUEFIED-NATURAL-GAS`  MANY, 0 variables
+  - `TX-P08-T10-F4136-NONTX-LIQUIFIED-HYDROGEN`  MANY, 0 variables
+- **Form 8801 - Credit for Prior Year Minimum Tax (individuals, estates
+  and trusts)**
+  - `TX-P09-T00-F8801`  ONE, 0 variables
+- **Form 8827 - Credit for Prior Year Minimum Tax (corporations)**
+  - `TX-P10-T00-F8827`  ONE, 0 variables
+- **Form 2439 - Notice to Shareholder of Undistributed Long-Term Capital
+  Gains**
+  - `TX-P11-T01-F2439`  MANY, 0 variables

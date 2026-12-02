@@ -28,9 +28,10 @@ does five things:
     `part_id` and `multi_value`.
 
 ``` r
+
 cc <- build_concordance(format = "v2")
 dim(cc)
-#> [1] 9326   27
+#> [1] 12189    27
 cc[variable_name == "F9_01_REV_TOT_CY", .(xpath, rdb_table, rdb_relationship, form_type)]
 #>                                                             xpath
 #>                                                            <char>
@@ -57,11 +58,12 @@ ef2 builds two research databases from the e-file XML: one for 990 and
 gets its own view of the concordance:
 
 ``` r
+
 f990 <- concordance(form = "F990")      # 990 and 990-EZ returns
 f990pf <- concordance(form = "F990PF")  # 990-PF returns
 c(all = nrow(concordance()), F990 = nrow(f990), F990PF = nrow(f990pf))
 #>    all   F990 F990PF 
-#>   9326   7075   2524
+#>  12189   7075   2524
 ```
 
 The 990-PF view holds the PF xpaths, the return header (the same
@@ -70,6 +72,7 @@ file. Attachments filed with every form map to PF variables there
 (`xpath_forms.csv`):
 
 ``` r
+
 x <- "/Return/ReturnData/ReasonableCauseExplanation/ExplanationTxt"
 rbind(f990[xpath == x, .(view = "F990", variable_name, rdb_table)],
       f990pf[xpath == x, .(view = "F990PF", variable_name, rdb_table)])
@@ -82,6 +85,7 @@ rbind(f990[xpath == x, .(view = "F990", variable_name, rdb_table)],
 ## Functions for parsers and data users
 
 ``` r
+
 # the minimal mapping a parser needs
 head(xpath_map(form = "F990"), 3)
 #>                                                xpath          variable_name
@@ -176,6 +180,7 @@ repository and stops if anything is wrong:
     [`v1_crosswalk()`](https://nonprofit-open-data-collective.github.io/concordance990/reference/v1_crosswalk.md).
 
 ``` r
+
 source("data-raw/build-concordance.R")
 # or, for one file
 write_concordance(build_concordance(format = "v1", form = "F990PF"), "concordance-990pf.csv")

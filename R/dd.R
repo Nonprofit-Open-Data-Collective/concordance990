@@ -14,7 +14,7 @@
 #' @param x Character vector of table ids (`"F9-P01-T00-SUMMARY"`) or of
 #'   variable names (`"F9_01_REV_TOT_CY"`). All the names in one call must be
 #'   of one kind.
-#' @param form `NULL` to search both databases, or `"F990"` / `"F990PF"`.
+#' @param form `NULL` to search every database, or `"F990"`, `"F990PF"` or `"F990T"`.
 #' @param fields Columns to return. `NULL` gives the default set for the kind
 #'   of lookup, `"all"` gives every column of the dictionary.
 #' @param xpaths If `TRUE`, also list the xpaths pooled into each variable
@@ -40,7 +40,7 @@
 #' @export
 dd <- function(x, form = NULL, fields = NULL, xpaths = FALSE, report = FALSE) {
   if (!is.character(x) || !length(x) || anyNA(x)) stop("`x` must be a character vector of table or variable names.", call. = FALSE)
-  if (!is.null(form)) form <- match.arg(form, c("F990", "F990PF"))
+  if (!is.null(form)) form <- match.arg(form, databases)
   idx <- dd_index(form)
   hit <- resolve_names(unique(trimws(x)), unique(idx$rdb_table), unique(idx$variable_name), form)
 
@@ -115,7 +115,7 @@ dd_open_report <- function(url) {
 # The dictionaries of the requested databases in one table. A variable shared
 # by both (the return header, Schedule B) has one row; `database` lists both.
 dd_index <- function(form = NULL) {
-  forms <- if (is.null(form)) c("F990", "F990PF") else form
+  forms <- if (is.null(form)) databases else form
   cached(paste(c("dd_index", forms), collapse = "_"), {
     d <- data.table::rbindlist(lapply(forms, function(f) data_dictionary(f)[, database := f]))
     d[, `:=`(database = paste(database, collapse = ";"),
@@ -177,7 +177,7 @@ suggest_names <- function(x, pool, n = 5L) {
 
 # The xpaths of variables, with the schema years and filer coverage.
 dd_xpaths <- function(vars, form = NULL) {
-  forms <- if (is.null(form)) c("F990", "F990PF") else form
+  forms <- if (is.null(form)) databases else form
   x <- data.table::rbindlist(lapply(forms, function(f)
     concordance("v2", form = f)[variable_name %in% vars,
                                 .(variable_name, xpath, form_type, earliest_version, latest_version, pct_filers_reporting)]))
@@ -187,7 +187,7 @@ dd_xpaths <- function(vars, form = NULL) {
 }
 
 scope_text <- c(HD = "header (all returns)", PC = "990 only", EZ = "990-EZ only", PZ = "990 and 990-EZ",
-                PF = "990-PF", SG = "990 and 990-EZ (signature block)")
+                PF = "990-PF", SG = "990 and 990-EZ (signature block)", T = "990-T")
 
 #' @rdname dd
 #' @param n Maximum number of rows to print for a table lookup.

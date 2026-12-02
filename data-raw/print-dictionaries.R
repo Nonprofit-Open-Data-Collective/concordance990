@@ -7,8 +7,8 @@
 # From the repository root, after rebuilding the concordance:
 #   Rscript data-raw/print-dictionaries.R
 #
-# Writes pkgdown/assets/print/data-dictionary-990.pdf, data-dictionary-990pf.pdf
-# and form-outline.pdf (pkgdown copies them to docs/print/ when it
+# Writes pkgdown/assets/print/data-dictionary-990.pdf, data-dictionary-990pf.pdf,
+# data-dictionary-990t.pdf and form-outline.pdf (pkgdown copies them to docs/print/ when it
 # builds the site) and copies them to docs/print/ now.
 
 local({
@@ -74,14 +74,15 @@ print_dictionary <- function(form, out_dir) {
   fm <- cc_forms()[, .(form_id, form_title = title, form_order = as.integer(sort_order))]
   dd <- merge(dd, fm, by = "form_id", all.x = TRUE, sort = FALSE)
   dd[, order := seq_len(.N)]
-  if (form == "F990PF") dd[form_id == "F990", `:=`(form_title = "Return header (shared with the Form 990 and 990-EZ)", form_order = 0L)]
+  if (form != "F990") dd[form_id == "F990", `:=`(form_title = "Return header (shared with the Form 990 and 990-EZ)", form_order = 0L)]
   rates <- variable_rates(form)
   dd <- merge(dd, rates, by = "variable_name", all.x = TRUE, sort = FALSE)
   dd[is.na(rate), rate := ""]
   setorder(dd, form_order, order)
-  filed <- function(f) if (form == "F990PF" && f == "F990") "all returns" else filed_with[[f]]
+  filed <- function(f) if (form != "F990" && f == "F990") "all returns" else filed_with[[f]]
 
-  title <- if (form == "F990") "Data dictionary: Form 990 and 990-EZ" else "Data dictionary: Form 990-PF"
+  title <- switch(form, F990 = "Data dictionary: Form 990 and 990-EZ", F990PF = "Data dictionary: Form 990-PF",
+                  F990T = "Data dictionary: Form 990-T")
   rows <- character()
   for (f in unique(dd$form_id)) {
     df <- dd[form_id == f]
@@ -110,8 +111,10 @@ print_dictionary <- function(form, out_dir) {
                      paste(sprintf("<tr><td>%s</td><td>%s</td><td class='n'>%s</td><td class='n'>%s</td></tr>",
                                    esc(summ$form_title), vapply(summ$form_id, filed, ""), summ$tables, n_fmt(summ$variables)), collapse = ""),
                      "</table>")
-  rate_note <- if (form == "F990") "the percent of filers in the variable's scope whose return reports it in the newest schema year. 990 + 990-EZ variables show 990/990-EZ." else
-    "the percent of filers in the variable's scope whose return reports it in the newest schema year."
+  rate_note <- switch(form,
+    F990 = "the percent of filers in the variable's scope whose return reports it in the newest schema year. 990 + 990-EZ variables show 990/990-EZ.",
+    F990T = "the percent of 990-T returns that report it in its latest year up to TY2024, the newest complete tax year.",
+    "the percent of filers in the variable's scope whose return reports it in the newest schema year.")
   legend <- paste0("<div class='legend'>",
     "<div><b>Variable</b>: the column name in the research database. <span class='list'>LIST</span> marks a field whose repeated values are joined into one cell. Each name links to the variable's validation page on the website.</div>",
     "<div><b>Tables</b>: <b style='color:#1f3864'>ONE</b> tables have one row per filing; <b style='color:#9c5a1c'>MANY</b> tables one row per repeated item.</div>",
@@ -131,7 +134,7 @@ print_dictionary <- function(form, out_dir) {
     "<thead><tr><th>Variable</th><th>Label / description</th><th>Location</th><th>Type</th><th>Scope</th><th class='rate'>% Reporting</th></tr></thead><tbody>",
     paste(rows, collapse = "\n"), "</tbody></table></body></html>")
 
-  chrome_pdf(html, if (form == "F990") "data-dictionary-990" else "data-dictionary-990pf", out_dir)
+  chrome_pdf(html, switch(form, F990 = "data-dictionary-990", F990PF = "data-dictionary-990pf", F990T = "data-dictionary-990t"), out_dir)
 }
 
 # A variable name linked to its validation page on the website (links work
@@ -181,12 +184,14 @@ print_outline <- function(out_dir) {
   tb <- cc_tables()
   v990 <- data_dictionary("F990")[, .(n = uniqueN(variable_name)), by = rdb_table]
   vpf <- data_dictionary("F990PF")[, .(n = uniqueN(variable_name)), by = rdb_table]
-  nv <- rbind(v990, vpf[!rdb_table %in% v990$rdb_table])
+  vt <- data_dictionary("F990T")[, .(n = uniqueN(variable_name)), by = rdb_table]
+  nv <- rbind(v990, vpf[!rdb_table %in% v990$rdb_table], vt[!rdb_table %in% c(v990$rdb_table, vpf$rdb_table)])
   tb <- merge(tb, nv, by.x = "table_id", by.y = "rdb_table", all.x = TRUE)
   tb[is.na(n), n := 0L]
   pt <- cc_parts()
   fm <- cc_forms()[order(as.integer(sort_order))]
-  fm <- rbind(fm[form_id == "F990"], fm[form_id == "F990PF"], fm[!form_id %in% c("F990", "F990PF")])
+  own <- c("F990", "F990PF", "F990T", "F990T-SCHED-A", "F990T-ATTACH")
+  fm <- rbind(fm[match(own, form_id)], fm[!form_id %in% own])
 
   rows <- character()
   for (f in fm$form_id) {
@@ -211,7 +216,7 @@ print_outline <- function(out_dir) {
   title <- "Outline of forms, parts and schedules"
   legend <- paste0("<div class='legend'>",
     "<div><b>Tables</b> are named <code>FF-PNN-TNN-NAME</code>: form, part, table number and a short name. By convention <code>T00</code> tables have one row per filing, <code>T01</code> and higher one row per repeated item, <code>T99</code> supplemental explanations.</div>",
-    "<div><b style='color:#1f3864'>ONE</b>: one row per filing. <b style='color:#9c5a1c'>MANY</b>: one row per repeated item. 990-EZ lines are mapped into the matching part of the 990; 990-PF parts are numbered as before the 2023 redesign (the 2023 number in parentheses). Variables are documented in the data dictionaries.</div></div>")
+    "<div><b style='color:#1f3864'>ONE</b>: one row per filing. <b style='color:#9c5a1c'>MANY</b>: one row per repeated item. 990-EZ lines are mapped into the matching part of the 990; 990-PF parts are numbered as before the 2023 redesign (the 2023 number in parentheses). The 990-T database holds the 990-T, its Schedule A (one per unrelated trade or business) and the forms filed with it. Variables are documented in the data dictionaries.</div></div>")
   html <- paste0(
     "<!doctype html><html><head><meta charset='utf-8'><title>", title, "</title>",
     "<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&display=swap'>",
@@ -229,6 +234,6 @@ print_outline <- function(out_dir) {
 
 out_dir <- file.path("pkgdown", "assets", "print")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-pdfs <- c(vapply(c("F990", "F990PF"), print_dictionary, "", out_dir = out_dir), print_outline(out_dir))
+pdfs <- c(vapply(databases, print_dictionary, "", out_dir = out_dir), print_outline(out_dir))
 dir.create(file.path("docs", "print"), recursive = TRUE, showWarnings = FALSE)
 file.copy(pdfs, file.path("docs", "print"), overwrite = TRUE)

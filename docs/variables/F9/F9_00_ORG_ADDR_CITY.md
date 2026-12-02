@@ -25,7 +25,7 @@ Organization city
 
 - Scope: HD – header (all returns)
 
-- Database: F990, F990PF
+- Database: F990, F990PF, F990T
 
 - Forms: EZ, PC
 
@@ -33,11 +33,11 @@ Organization city
 
 xpaths observed / mapped
 
-7.1M
+7.2M
 
 filings with a value
 
-2009–2024
+2009–2025
 
 tax years observed
 
@@ -62,8 +62,8 @@ No flags.
 |----|----|----|----|----|----|----|
 | x1 | `Filer/USAddress/City` | PC | 2009–2013 | 1,200,681 | 99.9% |  |
 | x2 | `Filer/ForeignAddress/City` | PC | 2009–2013 | 664 | 0.0599% |  |
-| x3 | `Filer/USAddress/CityNm` | PC | 2014–2024 | 5,925,913 | 99.9% |  |
-| x4 | `Filer/ForeignAddress/CityNm` | PC | 2014–2024 | 5,001 | 0.105% |  |
+| x3 | `Filer/USAddress/CityNm` | PC | 2014–2025 | 6,042,642 | 99.9% |  |
+| x4 | `Filer/ForeignAddress/CityNm` | PC | 2014–2025 | 5,144 | 0.105% |  |
 | x5 | `IRS990EZ/USAddress/City` | EZ | not observed | 0 |  |  |
 | x6 | `IRS990EZ/USAddress/CityNm` | EZ | not observed | 0 |  |  |
 
@@ -73,16 +73,17 @@ occurs more than once.
 
 ## Coverage by tax year
 
-| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| x1 | 51k | 211k | 276k | 313k | 349k |  |  |  |  |  |  |  |  |  |  |  |
-| x2 | 35 | 111 | 142 | 167 | 209 |  |  |  |  |  |  |  |  |  |  |  |
-| x3 |  |  |  |  |  | 388k | 417k | 437k | 469k | 496k | 524k | 605k | 658k | 677k | 685k | 570k |
-| x4 |  |  |  |  |  | 221 | 230 | 267 | 290 | 302 | 366 | 627 | 669 | 708 | 722 | 599 |
-| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 990 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
-| 990-EZ | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
-| 990-PF | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| Filings | ’09 | ’10 | ’11 | ’12 | ’13 | ’14 | ’15 | ’16 | ’17 | ’18 | ’19 | ’20 | ’21 | ’22 | ’23 | ’24 | ’25 |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| x1 | 51k | 211k | 276k | 313k | 349k |  |  |  |  |  |  |  |  |  |  |  |  |
+| x2 | 35 | 111 | 142 | 167 | 209 |  |  |  |  |  |  |  |  |  |  |  |  |
+| x3 |  |  |  |  |  | 388k | 417k | 437k | 469k | 496k | 524k | 627k | 682k | 700k | 708k | 591k | 4.0k |
+| x4 |  |  |  |  |  | 221 | 230 | 267 | 290 | 302 | 366 | 653 | 694 | 737 | 751 | 629 | 4 |
+| Fill rate: % of all filings of the return type (largest xpath) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 990 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-EZ | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-PF | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |  |
+| 990-T |  |  |  |  |  |  |  |  |  |  |  | 100 | 100 | 100 | 100 | 100 | 100 |
 
 Filings with a value, by xpath (rows, numbered as in the xpath table)
 and tax year. A change of row from one year to the next is usually the
@@ -96,23 +97,24 @@ the exact count.
 | 990    | 3,845,037 | 9              | 29      |
 | 990-EZ | 2,135,869 | 9              | 22      |
 | 990-PF | 1,151,310 | 9              | 26      |
+| 990-T  | 116,872   | 9              | 22      |
 
 ### Most common values
 
 | Value      | Filings | Share |
 |------------|---------|-------|
-| `NEW YORK` | 134,772 | 22.6% |
+| `NEW YORK` | 138,235 | 22.7% |
 
 ## Example filings
 
 | Tax year | Return | Xpath | Organization | Value |  |
 |----|----|----|----|----|----|
-| 2024 | 990EZ | x4 | THE SKOPELOS FOUNDATION FOR THE ARTS | SKOPELOS ISLAND | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202543219349207729_public.xml) |
-| 2024 | 990EZ | x3 | THE CREATIVES PROJECT INC | ATLANTA | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202510859349201521_public.xml) |
+| 2025 | 990T | x4 | Barrio Electrico | San Juan | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202612449339300011_public.xml) |
+| 2025 | 990T | x3 | HOUSE A VET | STUART | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202611349339301556_public.xml) |
 | 2013 | 990 | x2 | AMERICAN POSTAL WORKERS UNION | SAN JUAN | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201411399349300586_public.xml) |
 | 2013 | 990EZ | x1 | MARSHALLTOWN AREA BOARD OF REALTORS | MARSHALLTOWN | [XML](https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/201430439349200608_public.xml) |
 
-Evidence: e-filed returns TY2009–2024, built 2026-09-23 from the ef2
+Evidence: e-filed returns TY2009–2025, built 2026-09-23 from the ef2
 DuckDB builds. Checks and flags are recomputed for the current
 concordance; reviewer decisions come from `validation_log.csv`. Variable
 F9_00_ORG_ADDR_CITY, report type *text*. Source:

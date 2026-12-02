@@ -34,7 +34,9 @@ changelog_columns <- c("change_id", "date", "version", "commit", "author", "leve
 
 #' Change types
 #'
-#' `add` and `remove` with `field = "*"` create or delete a row;
+#' `add` and `remove` with `field = "*"` create or delete a row; an `add`
+#' row holds the new row's non-empty cells as a JSON object in `new_value`
+#' (fix 30 on; earlier rows are followed by one `add` row per cell);
 #' `add_column` / `remove_column` change a table's columns; every other type
 #' is a cell edit, named for what it does.
 #' @export
@@ -99,13 +101,9 @@ diff_src <- function(old, new) {
       if (length(vals)) out[[length(out) + 1]] <- row(ko[i], names(vals), unname(vals), "", "remove")
       out[[length(out) + 1]] <- row(ko[i], "*", "", "", "remove")
     }
-    # added rows: create the row, then fill its content
-    for (i in which(!kn %in% ko)) {
-      out[[length(out) + 1]] <- row(kn[i], "*", "", "", "add")
-      vals <- unlist(n[i, cols, with = FALSE])
-      vals <- vals[vals != ""]
-      if (length(vals)) out[[length(out) + 1]] <- row(kn[i], names(vals), "", unname(vals), "add")
-    }
+    # added rows: one row each, its non-empty cells as a JSON object in new_value
+    add <- which(!kn %in% ko)
+    if (length(add)) out[[length(out) + 1]] <- row(kn[add], "*", "", row_json(n[add, cols, with = FALSE]), "add")
     # edited cells in rows present in both
     common <- intersect(ko, kn)
     if (length(common)) {
@@ -122,6 +120,29 @@ diff_src <- function(old, new) {
                                                 old_value = character(), new_value = character(),
                                                 change_type = character()))
   res
+}
+
+# The cells of added rows as JSON objects, one per row, non-empty cells only
+# ("" when a row has none). Older logs instead follow an add row with one
+# cell row per value; apply_changes() reads both.
+row_json <- function(d) {
+  if (!nrow(d)) return(character())
+  vapply(seq_len(nrow(d)), function(i) {
+    v <- unlist(d[i], use.names = TRUE)
+    v <- v[!is.na(v) & v != ""]
+    if (!length(v)) "" else as.character(jsonlite::toJSON(as.list(v), auto_unbox = TRUE))
+  }, "")
+}
+
+# Fill rows `r` of `d` from JSON objects (one per row); "" leaves a row empty
+fill_json <- function(d, r, json, fail) {
+  for (i in which(json != "")) {
+    v <- jsonlite::fromJSON(json[i])
+    bad <- setdiff(names(v), names(d))
+    if (length(bad)) fail("no such column: ", paste(bad, collapse = ", "))
+    for (cl in names(v)) data.table::set(d, i = r[i], j = cl, value = as.character(v[[cl]]))
+  }
+  d
 }
 
 #' Apply change-log rows to component tables
@@ -141,8 +162,20 @@ apply_changes <- function(src, changes) {
   is_cell <- changes$field != "*" & !changes$change_type %in% c("add_column", "remove_column")
   run_id <- cumsum(c(TRUE, !(is_cell[-1] & is_cell[-n] & changes$level[-1] == changes$level[-n] &
                                changes$field[-1] == changes$field[-n])))
+  # Runs of consecutive row additions on one level are added in one step.
+  is_add <- changes$field == "*" & changes$change_type == "add"
+  add_run <- cumsum(c(TRUE, !(is_add[-1] & is_add[-n] & changes$level[-1] == changes$level[-n])))
   i <- 1L
   while (i <= n) {
+    if (is_add[i] && changes$level[i] %in% names(tb_of)) {
+      j <- i
+      while (j < n && add_run[j + 1L] == add_run[i]) j <- j + 1L
+      if (j > i) {
+        src <- apply_add_rows(src, changes[i:j], tb_of)
+        i <- j + 1L
+        next
+      }
+    }
     j <- i
     while (j < n && run_id[j + 1L] == run_id[i]) j <- j + 1L
     if (j > i && is_cell[i] && !anyDuplicated(changes$key[i:j]) && changes$level[i] %in% names(tb_of)) {
@@ -166,6 +199,21 @@ apply_changes <- function(src, changes) {
   src
 }
 
+# Add several rows to one table at once: the same result as applying the add
+# rows one by one, without copying the table for every row.
+apply_add_rows <- function(src, blk, tb_of) {
+  tb <- tb_of[[blk$level[1]]]
+  d <- src[[tb]]; keys <- src_keys[[tb]]
+  fail <- function(...) stop(blk$change_id[1], "-", blk$change_id[nrow(blk)], " (", blk$level[1], " rows): ", ...)
+  if (anyDuplicated(blk$key) || any(blk$key %in% key_string(d, keys))) fail("row already exists")
+  new <- data.table::as.data.table(stats::setNames(rep(list(rep("", nrow(blk))), ncol(d)), names(d)))
+  parts <- strsplit(blk$key, key_sep, fixed = TRUE)
+  for (j in seq_along(keys)) data.table::set(new, j = keys[j], value = vapply(parts, `[`, "", j))
+  new <- fill_json(new, seq_len(nrow(blk)), blk$new_value, fail)
+  src[[tb]] <- rbind(d, new)
+  src
+}
+
 apply_change_row <- function(src, ch, tb_of) {
   tb <- tb_of[[ch$level]]
   if (is.null(tb)) stop(ch$change_id, ": unknown level '", ch$level, "'")
@@ -186,6 +234,7 @@ apply_change_row <- function(src, ch, tb_of) {
       new <- data.table::as.data.table(stats::setNames(as.list(rep("", ncol(d))), names(d)))
       parts <- strsplit(ch$key, key_sep, fixed = TRUE)[[1]]
       for (j in seq_along(keys)) new[[keys[j]]] <- parts[j]
+      new <- fill_json(new, 1L, ch$new_value, fail)
       d <- rbind(d, new)
     } else if (ch$change_type == "remove") {
       r <- which(k == ch$key)

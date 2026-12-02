@@ -55,7 +55,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ✓ pass | No sudden change in the median between adjacent years | largest change 3.8x (IRS990PF/AnalysisIncomeProducingActyGrp/GainSalesAstOthThanInvntryGrp/RelatedOrExemptFunctionIncmAmt, 990PF, TY2017) |
+| ▲ warn | No sudden change in the median between adjacent years | largest change 103.2x (IRS990PF/AnalysisIncomeProducingActyGrp/GainSalesAstOthThanInvntryGrp/RelatedOrExemptFunctionIncmAmt, 990PF, TY2024) |
 | ▲ warn | Pooled xpaths are on the same scale (same return type) | medians differ 3.1x (990PF: IRS990PF/AnalysisIncomeProducingActyGrp/GainSalesAstOthThanInvntryGrp/RelatedOrExemptFunctionIncmAmt vs IRS990PF/AnalysisIncomeProducingActy/GainSalesAssetsOthThanInvntry/RelatedOrExemptFunctionIncome) |
 | ⓘ info | Sign convention | 20.5% of values are negative (fine for net amounts) |
 

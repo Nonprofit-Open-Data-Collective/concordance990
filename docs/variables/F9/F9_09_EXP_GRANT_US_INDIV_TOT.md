@@ -53,7 +53,7 @@ open flags
 | Result | Value check | Detail |
 |----|----|----|
 | ✓ pass | Values parse as numbers | 100.0% of values are numeric |
-| ✓ pass | No sudden change in the median between adjacent years | largest change 2.7x (IRS990/GrantsToDomesticIndividualsGrp/TotalAmt, 990, TY2021) |
+| ▲ warn | No sudden change in the median between adjacent years | largest change 33.2x (IRS990/GrantsToDomesticIndividualsGrp/TotalAmt, 990, TY2024) |
 | ▲ warn | Pooled xpaths are on the same scale (same return type) | medians differ 3.3x (990: IRS990/GrantsToDomesticIndividuals/Total vs IRS990/GrantsToDomesticIndividualsGrp/TotalAmt) |
 | ⓘ info | Sign convention | 0.0% of values are negative (fine for net amounts) |
 

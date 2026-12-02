@@ -70,33 +70,34 @@ what was done and where it landed.
 ## What changed
 
 ``` r
+
 ch[, .(rows = .N), by = .(level, change_type)][order(-rows)][1:12]
 #>              level  change_type  rows
 #>             <char>       <char> <int>
-#>  1:          xpath          add 26676
+#>  1:          xpath          add 29539
 #>  2:          xpath recode_value 23601
-#>  3:       variable          add  8536
+#>  3:       variable          add 11399
 #>  4:          xpath       retype  2539
 #>  5: xpath_override          add  2331
-#>  6:       variable      relabel   538
-#>  7:          table          add   465
+#>  6:          table          add   618
+#>  7:       variable      relabel   538
 #>  8: xpath_override       remove   220
 #>  9:       variable   move_table   213
 #> 10:       variable       remove   150
-#> 11:           part      relabel   113
-#> 12:           part          add    88
+#> 11:           part          add   117
+#> 12:           part      relabel   113
 ch[, .N, by = affects_data]
 #>    affects_data     N
 #>          <char> <int>
 #> 1:        FALSE 26836
-#> 2:         TRUE 38964
+#> 2:         TRUE 44875
 ```
 
 `affects_data = TRUE` marks changes that change data built with v1
 (remaps, splits, retypes, table moves, renames); `FALSE` marks metadata
 such as labels, whitespace and the `NA` clean-up.
 
-Today the concordance has 9,326 xpaths, 3,366 variables and 212 tables,
+Today the concordance has 12,189 xpaths, 6,229 variables and 365 tables,
 including the 990-PF (2,251 xpaths).
 
 ## Reconciling data built with v1
@@ -108,11 +109,12 @@ has one row per xpath in v1 or now, with the v1 and current variable and
 table:
 
 ``` r
+
 cw[, .N, by = status][order(-N)]
 #>              status     N
 #>              <char> <int>
 #> 1: metadata_changed  6451
-#> 2:            added  2463
+#> 2:            added  5326
 #> 3:      moved_table   350
 #> 4:         remapped    62
 #> 5:          removed     1
