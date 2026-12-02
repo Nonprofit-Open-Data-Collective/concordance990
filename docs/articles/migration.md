@@ -74,23 +74,23 @@ what was done and where it landed.
 ch[, .(rows = .N), by = .(level, change_type)][order(-rows)][1:12]
 #>              level  change_type  rows
 #>             <char>       <char> <int>
-#>  1:          xpath          add 51238
-#>  2:       variable          add 31440
-#>  3:          xpath recode_value 23601
+#>  1:          xpath          add 29539
+#>  2:          xpath recode_value 23601
+#>  3:       variable          add 11399
 #>  4:          xpath       retype  2539
 #>  5: xpath_override          add  2331
-#>  6:          table          add  1230
+#>  6:          table          add   618
 #>  7:       variable      relabel   538
-#>  8:           part          add   233
-#>  9: xpath_override       remove   220
-#> 10:       variable   move_table   213
-#> 11:       variable       remove   150
+#>  8: xpath_override       remove   220
+#>  9:       variable   move_table   213
+#> 10:       variable       remove   150
+#> 11:           part          add   117
 #> 12:           part      relabel   113
 ch[, .N, by = affects_data]
 #>    affects_data     N
 #>          <char> <int>
 #> 1:        FALSE 26836
-#> 2:         TRUE 87352
+#> 2:         TRUE 44875
 ```
 
 `affects_data = TRUE` marks changes that change data built with v1

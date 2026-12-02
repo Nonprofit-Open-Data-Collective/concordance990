@@ -15,6 +15,10 @@ and the Form 990-PF have their own dictionaries
 ([990](https://nonprofit-open-data-collective.github.io/concordance990/articles/data-dictionary-990.md),
 [990-PF](https://nonprofit-open-data-collective.github.io/concordance990/articles/data-dictionary-990pf.md)).
 
+[Printable version
+(PDF)](https://nonprofit-open-data-collective.github.io/concordance990/print/data-dictionary-990t.pdf)
+ one table on landscape letter pages, for printing or offline reading.
+
 ## Reading the dictionary
 
 **Validation pages.** Click a variable name to open its [validation
